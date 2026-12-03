@@ -198,8 +198,8 @@ if (!customElements.get('sticky-header')) {
         'images/scarlet_secret_hand_campaign.jpg'
       ],
       showcaseBg: {
-        desktop: 'images/scarlet_secret_hand_campaign.jpg',
-        mobile: 'images/scarlet_secret_faq_campaign.jpg'
+        desktop: 'images/Scarlet Secret large.png',
+        mobile: 'images/Scarlet Secret mobile.png'
       },
       descShowcaseBg: {
         desktop: 'images/scarlet_secret_featured.webp',
@@ -246,8 +246,8 @@ if (!customElements.get('sticky-header')) {
         'images/wild_soul_car_campaign.jpg'
       ],
       showcaseBg: {
-        desktop: 'images/wild_soul_car_campaign.jpg',
-        mobile: 'images/wild_soul_featured.webp'
+        desktop: 'images/Wild Soul large.png',
+        mobile: 'images/Wild Soul mobile.png'
       },
       descShowcaseBg: {
         desktop: 'images/wild_soul_featured.webp',
@@ -294,8 +294,8 @@ if (!customElements.get('sticky-header')) {
         'images/scarlet_secret_faq_campaign.jpg'
       ],
       showcaseBg: {
-        desktop: 'images/noble_vice_pedestal.webp',
-        mobile: 'images/noble_vice_model.webp'
+        desktop: 'images/Noble Vice large.png',
+        mobile: 'images/Noble Vice mobile.png'
       },
       descShowcaseBg: {
         desktop: 'images/noble_vice_model.webp',
@@ -342,8 +342,8 @@ if (!customElements.get('sticky-header')) {
         'images/musk_prive_mobile_banner.jpg'
       ],
       showcaseBg: {
-        desktop: 'images/musk_prive_banner.webp',
-        mobile: 'images/musk_prive_mobile_banner.jpg'
+        desktop: 'images/Musk Privé large.png',
+        mobile: 'images/Musk Privé mobile.png'
       },
       descShowcaseBg: {
         desktop: 'images/musk_prive_pedestal.webp',
@@ -390,8 +390,8 @@ if (!customElements.get('sticky-header')) {
         'images/musk_prive_banner.webp'
       ],
       showcaseBg: {
-        desktop: 'images/discovery_set_bottles.webp',
-        mobile: 'images/discovery_set_box.webp'
+        desktop: 'images/PARALLAXBANNERlarge.png',
+        mobile: 'images/PARALLAXBANNERmobile.png'
       },
       descShowcaseBg: {
         desktop: 'images/discovery_set_box.webp',
@@ -987,8 +987,8 @@ if (!customElements.get('sticky-header')) {
     var metricConc = document.getElementById('pdpMetricConcentration');
     var metricSeason = document.getElementById('pdpMetricSeason');
     var storyDesc = document.getElementById('pdpStoryDesc');
-    var showcaseBgEl = document.getElementById('pdpShowcaseBg');
-    var descShowcaseBgEl = document.getElementById('pdpDescShowcaseBg');
+    var showcaseMobileSrc = document.getElementById('pdpShowcaseMobileSrc');
+    var showcaseDesktopImg = document.getElementById('pdpShowcaseDesktopImg');
     var relatedGrid = document.getElementById('pdpRelatedGrid');
 
     var selectedSize = product.sizes[product.sizes.length - 1];
@@ -1021,14 +1021,15 @@ if (!customElements.get('sticky-header')) {
     if (metricConc) metricConc.textContent = product.metrics.concentration;
     if (metricSeason) metricSeason.textContent = product.metrics.season;
 
-    // Dynamic full-width background showcase images (separate desktop & mobile)
-    if (showcaseBgEl && product.showcaseBg) {
-      showcaseBgEl.style.setProperty('--pdp-showcase-bg-desktop', 'url("' + product.showcaseBg.desktop + '")');
-      showcaseBgEl.style.setProperty('--pdp-showcase-bg-mobile', 'url("' + product.showcaseBg.mobile + '")');
-    }
-    if (descShowcaseBgEl && product.descShowcaseBg) {
-      descShowcaseBgEl.style.setProperty('--pdp-desc-showcase-desktop', 'url("' + product.descShowcaseBg.desktop + '")');
-      descShowcaseBgEl.style.setProperty('--pdp-desc-showcase-mobile', 'url("' + product.descShowcaseBg.mobile + '")');
+    // Dynamic full-width showcase images (separate desktop & mobile, zero crop)
+    if (product.showcaseBg) {
+      if (showcaseMobileSrc && product.showcaseBg.mobile) {
+        showcaseMobileSrc.setAttribute('srcset', encodeURI(product.showcaseBg.mobile));
+      }
+      if (showcaseDesktopImg && product.showcaseBg.desktop) {
+        showcaseDesktopImg.src = encodeURI(product.showcaseBg.desktop);
+        showcaseDesktopImg.alt = product.title + ' — Elvare Paris Showcase';
+      }
     }
 
     // Gallery rendering (adaptive layout for 1, 2, 3, 4+ images)

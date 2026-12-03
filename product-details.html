@@ -435,7 +435,7 @@
         </summary>
         <div class="elvare-faq__answer">
           <p id="pdpStoryDesc">Crafted in small batches and cold-macerated for 90 days in Grasse, France to achieve extraordinary smoothness and enduring presence.</p>
-          <!-- DYNAMIC DESCRIPTION FULL-WIDTH BACKGROUND SHOWCASE (NO OVERLAY / NO TEXT) -->
+          <!-- COMMON DESCRIPTION FULL-WIDTH BACKGROUND SHOWCASE (NO OVERLAY / NO TEXT) -->
           <div class="elvare-pdp-desc-showcase" id="pdpDescShowcaseBg" aria-hidden="true"></div>
         </div>
       </details>
@@ -499,7 +499,12 @@
   </section>
 
   <!-- DYNAMIC PRODUCT FULL-WIDTH BACKGROUND SHOWCASE (NO OVERLAY / NO TEXT) -->
-  <section class="elvare-pdp-showcase-bg" id="pdpShowcaseBg" aria-hidden="true"></section>
+  <section class="elvare-pdp-showcase-bg" id="pdpShowcaseBg" aria-label="Fragrance Showcase">
+    <picture class="elvare-pdp-showcase-bg__picture">
+      <source media="(max-width: 739px)" id="pdpShowcaseMobileSrc" srcset="images/Scarlet%20Secret%20mobile.png">
+      <img src="images/Scarlet%20Secret%20large.png" alt="Scarlet Secret — Elvare Paris Showcase" class="elvare-pdp-showcase-bg__img" id="pdpShowcaseDesktopImg" loading="lazy" decoding="async">
+    </picture>
+  </section>
 
   <!-- YOU MAY ALSO LIKE / RELATED CREATIONS -->
   <section class="elvare-related-section" aria-label="You may also like">

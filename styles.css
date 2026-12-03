@@ -5799,32 +5799,43 @@ body.elvare-inner-page {
   margin: 0;
 }
 
-/* Dynamic Full-Width Background Image Inside Description & Craftsmanship Accordion */
+/* Common Full-Width Background Image Inside Description & Craftsmanship Accordion (Same Across All Products) */
 .elvare-pdp-desc-showcase {
   width: 100%;
   min-height: clamp(360px, 54vh, 560px);
   margin-top: 20px;
   background-color: #0d0d0d;
-  background-image: var(--pdp-desc-showcase-desktop, url('images/scarlet_secret_featured.webp'));
+  background-image: url('images/PARALLAXBANNERlarge.png');
   background-size: cover;
   background-position: center center;
   background-repeat: no-repeat;
   display: block;
 }
 
-/* Dynamic Full-Width Product Background Showcase (No Overlay, No Text) */
+/* Dynamic Full-Width Product Showcase (No Overlay, No Text, Zero Crop, White BG) */
 .elvare-pdp-showcase-bg {
   width: 100%;
-  min-height: clamp(460px, 68vh, 720px);
-  background-color: #0d0d0d;
-  background-image: var(--pdp-showcase-bg-desktop, url('images/scarlet_secret_hand_campaign.jpg'));
-  background-size: cover;
-  background-position: center center;
-  background-repeat: no-repeat;
+  background-color: #ffffff;
   padding: 0;
   margin: 0;
   border: none;
   display: block;
+  overflow: hidden;
+}
+
+.elvare-pdp-showcase-bg__picture {
+  display: block;
+  width: 100%;
+  background-color: #ffffff;
+}
+
+.elvare-pdp-showcase-bg__img {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-width: 100%;
+  object-fit: contain;
+  background-color: #ffffff;
 }
 
 /* Related Products Band */
@@ -6707,13 +6718,11 @@ body.elvare-inner-page {
   .elvare-pdp-desc-showcase {
     min-height: clamp(300px, 52vh, 440px);
     margin-top: 16px;
-    background-image: var(--pdp-desc-showcase-mobile, url('images/scarlet_secret_pedestal.webp'));
-    background-position: center center;
+    background-image: url('images/PARALLAXBANNERmobile.png');
+    background-position: center 75%;
   }
   .elvare-pdp-showcase-bg {
-    min-height: clamp(420px, 68vh, 560px);
-    background-image: var(--pdp-showcase-bg-mobile, url('images/scarlet_secret_faq_campaign.jpg'));
-    background-position: center center;
+    background-color: #ffffff;
   }
   .elvare-cart-table-head {
     display: none;
@@ -6830,7 +6839,7 @@ body.elvare-shop-page .elvare-banner-section {
   position: relative;
   width: 100%;
   min-height: clamp(540px, 76vh, 760px);
-  background-color: #0d0d0d;
+  background-color: #ffffff;
   background-image: url('images/PARALLAXBANNERlarge.png');
   background-size: cover;
   background-position: center center;
