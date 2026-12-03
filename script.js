@@ -390,8 +390,8 @@ if (!customElements.get('sticky-header')) {
         'images/musk_prive_banner.webp'
       ],
       showcaseBg: {
-        desktop: 'images/PARALLAXBANNERlarge.png',
-        mobile: 'images/PARALLAXBANNERmobile.png'
+        desktop: 'images/Parisian Coffretlarge.png',
+        mobile: 'images/Parisian Coffretmobile.png'
       },
       descShowcaseBg: {
         desktop: 'images/discovery_set_box.webp',
