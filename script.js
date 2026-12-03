@@ -1,0 +1,1738 @@
+/**
+ * SARKAR STORE - 1:1 CLONE HERO SECTION SCRIPT
+ * Handles carousel auto-play, manual slide controls, and 1:1 StickyHeader Web Component
+ */
+
+/* ==========================================================================
+   STICKY HEADER WEB COMPONENT (EXACT REPLICATION FROM SARKAR.STORE)
+   ========================================================================== */
+class StickyHeader extends HTMLElement {
+  constructor() {
+    super();
+  }
+
+  connectedCallback() {
+    this.header = document.querySelector('.section-header') || this.closest('.section-header') || this;
+    this.announcementBar = document.querySelector('.announcement-bar-section') || document.querySelector('.announcement-bar');
+    this.headerIsAlwaysSticky = this.getAttribute('data-sticky-type') === 'always' || this.getAttribute('data-sticky-type') === 'reduce-logo-size';
+    this.headerBounds = {};
+    this.setHeaderHeight();
+
+    window.matchMedia('(max-width: 990px)').addEventListener('change', this.setHeaderHeight.bind(this));
+
+    if (this.headerIsAlwaysSticky) {
+      this.header.classList.add('shopify-section-header-sticky');
+    }
+
+    this.currentScrollTop = 0;
+    this.preventReveal = false;
+
+    this.onScrollHandler = this.onScroll.bind(this);
+    this.hideHeaderOnScrollUp = () => (this.preventReveal = true);
+
+    this.addEventListener('preventHeaderReveal', this.hideHeaderOnScrollUp);
+    window.addEventListener('scroll', this.onScrollHandler, { passive: true });
+
+    this.createObserver();
+  }
+
+  setHeaderHeight() {
+    if (this.header) {
+      document.documentElement.style.setProperty('--header-height', `${this.header.offsetHeight}px`);
+    }
+  }
+
+  disconnectedCallback() {
+    this.removeEventListener('preventHeaderReveal', this.hideHeaderOnScrollUp);
+    window.removeEventListener('scroll', this.onScrollHandler);
+  }
+
+  createObserver() {
+    if (!this.header) return;
+    new IntersectionObserver((entries, observer2) => {
+      this.headerBounds = entries[0].intersectionRect;
+      observer2.disconnect();
+    }).observe(this.header);
+  }
+
+  onScroll() {
+    const scrollTop = window.pageYOffset || document.documentElement.scrollTop;
+    const threshold = (this.announcementBar ? this.announcementBar.offsetHeight : 30);
+
+    // Exact Sarkar frosted glass & border animation on scroll
+    if (scrollTop > threshold) {
+      this.header.classList.add('scrolled-past-header');
+      this.classList.add('scrolled-past-header');
+    } else {
+      this.header.classList.remove('scrolled-past-header');
+      this.classList.remove('scrolled-past-header');
+    }
+
+    // Scroll-direction hide/reveal animation for dynamic sticky modes
+    if (!this.headerIsAlwaysSticky) {
+      const bottomThreshold = (this.headerBounds && this.headerBounds.bottom) || 90;
+      if (scrollTop > this.currentScrollTop && scrollTop > bottomThreshold) {
+        if (this.preventHide) return;
+        requestAnimationFrame(this.hide.bind(this));
+      } else if (scrollTop < this.currentScrollTop && scrollTop > bottomThreshold) {
+        if (this.preventReveal) {
+          window.clearTimeout(this.isScrolling);
+          this.isScrolling = setTimeout(() => {
+            this.preventReveal = false;
+          }, 66);
+          requestAnimationFrame(this.hide.bind(this));
+        } else {
+          requestAnimationFrame(this.reveal.bind(this));
+        }
+      } else if (scrollTop <= (this.headerBounds && this.headerBounds.top ? this.headerBounds.top : threshold)) {
+        requestAnimationFrame(this.reset.bind(this));
+      }
+    }
+
+    this.currentScrollTop = scrollTop;
+  }
+
+  hide() {
+    if (this.headerIsAlwaysSticky) return;
+    this.header.classList.add('shopify-section-header-hidden', 'shopify-section-header-sticky');
+  }
+
+  reveal() {
+    if (this.headerIsAlwaysSticky) return;
+    this.header.classList.add('shopify-section-header-sticky', 'animate');
+    this.header.classList.remove('shopify-section-header-hidden');
+  }
+
+  reset() {
+    if (this.headerIsAlwaysSticky) return;
+    this.header.classList.remove('shopify-section-header-hidden', 'shopify-section-header-sticky', 'animate');
+  }
+}
+
+if (!customElements.get('sticky-header')) {
+  customElements.define('sticky-header', StickyHeader);
+}
+
+/* ==========================================================================
+   HERO CAROUSEL & INTERACTIONS
+   ========================================================================== */
+(function () {
+  'use strict';
+
+  var root = document.getElementById('sk-hero-template--29202738839831__home_hero_banner_3mdwGb');
+  if (root) {
+    var slides = root.querySelectorAll('.sk-hero__slide');
+    var dots = root.querySelectorAll('.sk-hero__dot');
+    if (slides.length >= 2) {
+      var currentIndex = 0;
+      var intervalTime = (parseInt(root.dataset.interval, 10) || 5) * 1000;
+      var timer = null;
+
+      function goToSlide(index) {
+        slides[currentIndex].classList.remove('is-active');
+        if (dots.length > currentIndex) {
+          dots[currentIndex].classList.remove('is-active');
+        }
+
+        currentIndex = (index + slides.length) % slides.length;
+
+        slides[currentIndex].classList.add('is-active');
+        if (dots.length > currentIndex) {
+          dots[currentIndex].classList.add('is-active');
+        }
+      }
+
+      function nextSlide() {
+        goToSlide(currentIndex + 1);
+      }
+
+      function startAutoplay() {
+        if (root.dataset.autoplay !== 'true') return;
+        if (window.matchMedia('(prefers-reduced-motion:reduce)').matches) return;
+        stopAutoplay();
+        timer = setInterval(nextSlide, intervalTime);
+      }
+
+      function stopAutoplay() {
+        if (timer) {
+          clearInterval(timer);
+          timer = null;
+        }
+      }
+
+      dots.forEach(function (dot, idx) {
+        dot.addEventListener('click', function () {
+          goToSlide(idx);
+          startAutoplay();
+        });
+      });
+
+      root.addEventListener('mouseenter', stopAutoplay);
+      root.addEventListener('mouseleave', startAutoplay);
+      startAutoplay();
+    }
+  }
+
+  // ==========================================================================
+  // UNIFIED PRODUCT REGISTRY & LUXURY WHITE CART DRAWER STATE (1:1 SARKAR STYLE)
+  // ==========================================================================
+  var PRODUCT_CATALOG = {
+    'scarlet-secret': {
+      id: 'scarlet-secret',
+      name: 'SCARLET SECRET',
+      title: 'Scarlet Secret',
+      badge: 'SIGNATURE',
+      badgeType: 'gold',
+      category: 'edp',
+      concentration: 'Eau De Parfum',
+      meta: 'EAU DE PARFUM · FLORAL · ALLURE',
+      variant: '100ml · Eau De Parfum',
+      price: 2499,
+      comparePrice: 2999,
+      image: 'images/scarlet_secret_model.webp',
+      hoverImage: 'images/scarlet_secret_pedestal.webp',
+      gallery: [
+        'images/scarlet_secret_model.webp',
+        'images/scarlet_secret_pedestal.webp',
+        'images/scarlet_secret_featured.webp',
+        'images/scarlet_secret_hand_campaign.jpg'
+      ],
+      showcaseBg: {
+        desktop: 'images/scarlet_secret_hand_campaign.jpg',
+        mobile: 'images/scarlet_secret_faq_campaign.jpg'
+      },
+      descShowcaseBg: {
+        desktop: 'images/scarlet_secret_featured.webp',
+        mobile: 'images/scarlet_secret_pedestal.webp'
+      },
+      sizes: [
+        { label: '50ml', variant: '50ml · Eau De Parfum', price: 1699, comparePrice: 2099 },
+        { label: '100ml', variant: '100ml · Eau De Parfum', price: 2499, comparePrice: 2999 }
+      ],
+      shortDesc: 'Crisp Williams Pear, Pink Pepper, French Rose Damascena, and Bourbon Vanilla. Sensual, luminous, and unforgettable.',
+      fullDesc: 'Scarlet Secret is an intimate Parisian confession bottled in crimson glass. Aged in Grasse for 90 days, it opens with crisp Williams pear and sparkling pink peppercorn before unfolding into velvet Rose Damascena and luminous Bourbon vanilla.',
+      notes: {
+        top: 'Williams Pear, Pink Pepper, Mandarin Zest',
+        heart: 'French Rose Damascena, Peony, Jasmine Sambac',
+        base: 'Bourbon Vanilla, Cashmere Wood, White Musk'
+      },
+      metrics: {
+        longevity: '10+ Hours',
+        sillage: 'Luminous Trail',
+        concentration: '22% Pure Oils',
+        season: 'Day to Midnight'
+      },
+      rating: '4.9',
+      reviews: 164
+    },
+    'wild-soul': {
+      id: 'wild-soul',
+      name: 'WILD SOUL',
+      title: 'Wild Soul',
+      badge: 'BESTSELLER',
+      badgeType: 'dark',
+      category: 'extrait',
+      concentration: 'Extrait De Parfum',
+      meta: 'EXTRAIT DE PARFUM · WARM · AMBER',
+      variant: '50ml · Extrait De Parfum',
+      price: 1999,
+      comparePrice: 2499,
+      image: 'images/wild_soul_model.webp',
+      hoverImage: 'images/wild_soul_pedestal.webp',
+      gallery: [
+        'images/wild_soul_model.webp',
+        'images/wild_soul_pedestal.webp',
+        'images/wild_soul_featured.webp',
+        'images/wild_soul_car_campaign.jpg'
+      ],
+      showcaseBg: {
+        desktop: 'images/wild_soul_car_campaign.jpg',
+        mobile: 'images/wild_soul_featured.webp'
+      },
+      descShowcaseBg: {
+        desktop: 'images/wild_soul_featured.webp',
+        mobile: 'images/wild_soul_pedestal.webp'
+      },
+      sizes: [
+        { label: '50ml', variant: '50ml · Extrait De Parfum', price: 1999, comparePrice: 2499 },
+        { label: '100ml', variant: '100ml · Extrait De Parfum', price: 3299, comparePrice: 3999 }
+      ],
+      shortDesc: 'Bergamot, Golden Spices, Velvet Amber, and Haitian Vetiver. A magnetic statement of raw French elegance.',
+      fullDesc: 'Wild Soul captures the untamed allure of midnight Paris. Compounded at a 25% Extrait concentration, radiant Calabrian bergamot and golden cardamom melt into molten amber resin, labdanum, and smoky Haitian vetiver.',
+      notes: {
+        top: 'Calabrian Bergamot, Golden Spices, Elemi',
+        heart: 'Velvet Amber, Labdanum, Smoked Saffron',
+        base: 'Haitian Vetiver, Sandalwood, Skin Musk'
+      },
+      metrics: {
+        longevity: '12+ Hours',
+        sillage: 'Commanding',
+        concentration: '25% Pure Oils',
+        season: 'Evening & All Season'
+      },
+      rating: '4.9',
+      reviews: 128
+    },
+    'noble-vice': {
+      id: 'noble-vice',
+      name: 'NOBLE VICE',
+      title: 'Noble Vice',
+      badge: 'NEW ARRIVAL',
+      badgeType: 'dark',
+      category: 'edp',
+      concentration: 'Eau De Parfum',
+      meta: 'EAU DE PARFUM · SMOKY · LEATHER',
+      variant: '100ml · Eau De Parfum',
+      price: 2299,
+      comparePrice: 2899,
+      image: 'images/noble_vice_model.webp',
+      hoverImage: 'images/noble_vice_pedestal.webp',
+      gallery: [
+        'images/noble_vice_model.webp',
+        'images/noble_vice_pedestal.webp',
+        'images/wild_soul_car_campaign.jpg',
+        'images/scarlet_secret_faq_campaign.jpg'
+      ],
+      showcaseBg: {
+        desktop: 'images/noble_vice_pedestal.webp',
+        mobile: 'images/noble_vice_model.webp'
+      },
+      descShowcaseBg: {
+        desktop: 'images/noble_vice_model.webp',
+        mobile: 'images/noble_vice_pedestal.webp'
+      },
+      sizes: [
+        { label: '50ml', variant: '50ml · Eau De Parfum', price: 1599, comparePrice: 1999 },
+        { label: '100ml', variant: '100ml · Eau De Parfum', price: 2299, comparePrice: 2899 }
+      ],
+      shortDesc: 'Cured Tobacco Leaf, Tonka Bean, Bitter Cocoa, and Smoked Woods. An intoxicating study of nocturnal Parisian intrigue.',
+      fullDesc: 'Tailored for velvet lounges and midnight avenues along Saint-Germain. Smooth cured tobacco leaf entwines with roasted tonka bean, dark bitter cocoa, and supple suede leather for a refined, unforgettable trail.',
+      notes: {
+        top: 'Cured Tobacco Leaf, Black Pepper, Bergamot',
+        heart: 'Roasted Tonka Bean, Bitter Cocoa, Clove Bud',
+        base: 'Smoked Guaiac Wood, Suede Leather, Dark Amber'
+      },
+      metrics: {
+        longevity: '11+ Hours',
+        sillage: 'Deep & Enveloping',
+        concentration: '22% Pure Oils',
+        season: 'Evening & Nights'
+      },
+      rating: '4.8',
+      reviews: 94
+    },
+    'musk-prive': {
+      id: 'musk-prive',
+      name: 'MUSK PRIVÉ',
+      title: 'Musk Privé',
+      badge: 'LIMITED EDITION',
+      badgeType: 'gold',
+      category: 'extrait',
+      concentration: 'Extrait De Parfum',
+      meta: 'EXTRAIT DE PARFUM · REGAL · INTIMATE',
+      variant: '50ml · Extrait De Parfum',
+      price: 2799,
+      comparePrice: 3299,
+      image: 'images/musk_prive_model.webp',
+      hoverImage: 'images/musk_prive_pedestal.webp',
+      gallery: [
+        'images/musk_prive_model.webp',
+        'images/musk_prive_pedestal.webp',
+        'images/musk_prive_banner.webp',
+        'images/musk_prive_mobile_banner.jpg'
+      ],
+      showcaseBg: {
+        desktop: 'images/musk_prive_banner.webp',
+        mobile: 'images/musk_prive_mobile_banner.jpg'
+      },
+      descShowcaseBg: {
+        desktop: 'images/musk_prive_pedestal.webp',
+        mobile: 'images/musk_prive_model.webp'
+      },
+      sizes: [
+        { label: '50ml', variant: '50ml · Extrait De Parfum', price: 2799, comparePrice: 3299 },
+        { label: '100ml', variant: '100ml · Extrait De Parfum', price: 4199, comparePrice: 4999 }
+      ],
+      shortDesc: 'White Musk, Orris Butter, Cashmeran, and Mysore Sandalwood. Second-skin warmth with regal Parisian distinction.',
+      fullDesc: 'Musk Privé is the quiet pinnacle of Maison Elvare. Florentine orris butter melts seamlessly into velvety white musk, spun cashmeran, and creamy Mysore sandalwood — an architectural aura that becomes unmistakably yours.',
+      notes: {
+        top: 'Ambrette Seed, Soft Aldehydes, White Tea',
+        heart: 'Florentine Orris Butter, Cashmeran, Violet Leaf',
+        base: 'Velvet White Musk, Mysore Sandalwood, Ambroxan'
+      },
+      metrics: {
+        longevity: '12+ Hours',
+        sillage: 'Intimate Aura',
+        concentration: '25% Pure Oils',
+        season: 'Year-Round Signature'
+      },
+      rating: '5.0',
+      reviews: 112
+    },
+    'discovery-set': {
+      id: 'discovery-set',
+      name: 'PARISIAN COFFRET',
+      title: 'The Parisian Coffret',
+      badge: 'DISCOVERY SET',
+      badgeType: 'dark',
+      category: 'set',
+      concentration: '4 × 12ml Discovery Set',
+      meta: '4 × 12ML ATOMIZERS · SCENT CHAPTER',
+      variant: 'Discovery Set · 4×12ml',
+      price: 999,
+      comparePrice: 1499,
+      image: 'images/discovery_set_box.webp',
+      hoverImage: 'images/discovery_set_bottles.webp',
+      gallery: [
+        'images/discovery_set_box.webp',
+        'images/discovery_set_bottles.webp',
+        'images/scarlet_secret_faq_campaign.jpg',
+        'images/musk_prive_banner.webp'
+      ],
+      showcaseBg: {
+        desktop: 'images/discovery_set_bottles.webp',
+        mobile: 'images/discovery_set_box.webp'
+      },
+      descShowcaseBg: {
+        desktop: 'images/discovery_set_box.webp',
+        mobile: 'images/discovery_set_bottles.webp'
+      },
+      sizes: [
+        { label: '4 × 12ml', variant: 'Discovery Set · 4×12ml', price: 999, comparePrice: 1499 }
+      ],
+      shortDesc: 'Experience the entire Soul Collection: Noble Vice, Wild Soul, Musk Privé, and Scarlet Secret. Includes ₹999 discovery voucher.',
+      fullDesc: 'Designed as your personal introduction to Haute Parfumerie. The Parisian Coffret houses four 12ml travel atomizers of our signature creations — Wild Soul, Scarlet Secret, Noble Vice, and Musk Privé — complete with a ₹999 redeemable voucher toward your next full bottle.',
+      notes: {
+        top: 'Wild Soul (12ml) & Scarlet Secret (12ml)',
+        heart: 'Noble Vice (12ml) & Musk Privé (12ml)',
+        base: 'Includes ₹999 Full-Bottle Voucher'
+      },
+      metrics: {
+        longevity: '8–12+ Hours',
+        sillage: 'Complete Wardrobe',
+        concentration: '22%–25% Oils',
+        season: 'Gift & Travel Ready'
+      },
+      rating: '4.9',
+      reviews: 215
+    }
+  };
+
+  var PROMO_CODES = {
+    'PARIS20': { percent: 20, label: 'VIP 20% Off (PARIS20)' },
+    'ELVARE10': { percent: 10, label: 'Welcome 10% Off (ELVARE10)' }
+  };
+
+  function resolveProduct(el) {
+    if (!el) return PRODUCT_CATALOG['scarlet-secret'];
+    var directId = el.getAttribute('data-add-to-cart') || el.getAttribute('data-product-id');
+    if (directId && PRODUCT_CATALOG[directId]) {
+      return PRODUCT_CATALOG[directId];
+    }
+    var raw = (
+      el.getAttribute('data-product-name') ||
+      directId ||
+      el.getAttribute('aria-label') ||
+      ''
+    ).toLowerCase();
+
+    if (raw.indexOf('wild') !== -1) return PRODUCT_CATALOG['wild-soul'];
+    if (raw.indexOf('scarlet') !== -1) return PRODUCT_CATALOG['scarlet-secret'];
+    if (raw.indexOf('noble') !== -1) return PRODUCT_CATALOG['noble-vice'];
+    if (raw.indexOf('musk') !== -1) return PRODUCT_CATALOG['musk-prive'];
+    if (raw.indexOf('discovery') !== -1 || raw.indexOf('coffret') !== -1 || raw.indexOf('combo') !== -1) {
+      return PRODUCT_CATALOG['discovery-set'];
+    }
+    return PRODUCT_CATALOG['scarlet-secret'];
+  }
+
+  var cart = [];
+  var activePromoCode = '';
+  try {
+    var stored = localStorage.getItem('elvare_cart_items_v2');
+    if (stored) {
+      cart = JSON.parse(stored);
+    } else {
+      cart = [
+        {
+          id: 'scarlet-secret',
+          cartKey: 'scarlet-secret__100ml · Eau De Parfum',
+          name: 'SCARLET SECRET',
+          variant: '100ml · Eau De Parfum',
+          price: 2499,
+          qty: 1,
+          image: 'images/scarlet_secret_model.webp'
+        }
+      ];
+    }
+    activePromoCode = localStorage.getItem('elvare_promo_code_v1') || '';
+  } catch (e) {
+    cart = [
+      {
+        id: 'scarlet-secret',
+        cartKey: 'scarlet-secret__100ml · Eau De Parfum',
+        name: 'SCARLET SECRET',
+        variant: '100ml · Eau De Parfum',
+        price: 2499,
+        qty: 1,
+        image: 'images/scarlet_secret_model.webp'
+      }
+    ];
+  }
+
+  // Ensure high-definition square images & cartKeys across all cart items
+  cart.forEach(function (it) {
+    if (!it.cartKey) {
+      it.cartKey = it.id + '__' + (it.variant || 'default');
+    }
+    if (it.id === 'scarlet-secret') {
+      it.image = 'images/scarlet_secret_model.webp';
+    } else if (it.id === 'wild-soul') {
+      it.image = 'images/wild_soul_model.webp';
+    } else if (it.id === 'noble-vice') {
+      it.image = 'images/noble_vice_model.webp';
+    } else if (it.id === 'musk-prive') {
+      it.image = 'images/musk_prive_model.webp';
+    } else if (it.id === 'discovery-set') {
+      it.image = 'images/discovery_set_box.webp';
+    }
+  });
+
+  function saveCart() {
+    try {
+      localStorage.setItem('elvare_cart_items_v2', JSON.stringify(cart));
+      localStorage.setItem('elvare_promo_code_v1', activePromoCode || '');
+    } catch (e) {}
+  }
+
+  function formatINR(amount) {
+    return '₹ ' + Math.round(amount).toLocaleString('en-IN') + '.00';
+  }
+
+  // Cart Drawer UI Elements
+  var cartDrawer = document.getElementById('elvareCartDrawer');
+  var cartBackdrop = document.getElementById('elvareCartBackdrop');
+  var cartCloseBtn = document.getElementById('elvareCartCloseBtn');
+  var cartItemsList = document.getElementById('elvareCartItemsList');
+  var cartEmptyView = document.getElementById('elvareCartEmpty');
+  var cartFooter = document.getElementById('elvareCartFooter');
+  var cartBonus = document.querySelector('.elvare-cart-drawer__bonus');
+  var cartDrawerCount = document.getElementById('cartDrawerCount');
+  var cartDrawerSubtotal = document.getElementById('cartDrawerSubtotal');
+  var headerCartCount = document.getElementById('headerCartCount');
+  var headerCartBtn = document.getElementById('headerCartBtn');
+  var headerSoulCollectionBtn = document.getElementById('headerSoulCollectionBtn') || document.getElementById('headerBuyNowBtn');
+  var cartContinueBtn = document.getElementById('elvareCartContinueBtn');
+  var cartCheckoutBtn = document.getElementById('elvareCartCheckoutBtn');
+
+  // Navigation Drawer UI Elements
+  var menuBtn = document.querySelector('.header__menu-btn');
+  var navDrawer = document.getElementById('elvareNavDrawer');
+  var navBackdrop = document.getElementById('elvareNavBackdrop');
+  var navCloseBtn = document.getElementById('elvareNavCloseBtn');
+
+  function openNavDrawer() {
+    if (!navDrawer) return;
+    if (cartDrawer && cartDrawer.classList.contains('is-open')) {
+      closeCartDrawer();
+    }
+    navDrawer.classList.add('is-open');
+    navDrawer.setAttribute('aria-hidden', 'false');
+    if (menuBtn) menuBtn.setAttribute('aria-expanded', 'true');
+    document.body.style.overflow = 'hidden';
+  }
+
+  function closeNavDrawer() {
+    if (!navDrawer) return;
+    navDrawer.classList.remove('is-open');
+    navDrawer.setAttribute('aria-hidden', 'true');
+    if (menuBtn) menuBtn.setAttribute('aria-expanded', 'false');
+    if (!cartDrawer || !cartDrawer.classList.contains('is-open')) {
+      document.body.style.overflow = '';
+    }
+  }
+
+  function openCartDrawer() {
+    if (!cartDrawer) return;
+    if (navDrawer && navDrawer.classList.contains('is-open')) {
+      closeNavDrawer();
+    }
+    cartDrawer.classList.add('is-open');
+    cartDrawer.setAttribute('aria-hidden', 'false');
+    if (headerCartBtn) headerCartBtn.setAttribute('aria-expanded', 'true');
+    document.body.style.overflow = 'hidden';
+  }
+
+  function closeCartDrawer() {
+    if (!cartDrawer) return;
+    cartDrawer.classList.remove('is-open');
+    cartDrawer.setAttribute('aria-hidden', 'true');
+    if (headerCartBtn) headerCartBtn.setAttribute('aria-expanded', 'false');
+    if (!navDrawer || !navDrawer.classList.contains('is-open')) {
+      document.body.style.overflow = '';
+    }
+  }
+
+  function renderCart() {
+    var totalQty = 0;
+    var subtotal = 0;
+
+    cart.forEach(function (it) {
+      totalQty += it.qty;
+      subtotal += (it.price * it.qty);
+    });
+
+    if (cartDrawerCount) {
+      cartDrawerCount.textContent = '(' + totalQty + ')';
+    }
+
+    if (headerCartCount) {
+      headerCartCount.textContent = totalQty;
+      headerCartCount.style.display = totalQty > 0 ? 'inline-flex' : 'none';
+    }
+
+    var navCartCount = document.getElementById('navCartCount');
+    if (navCartCount) {
+      navCartCount.textContent = totalQty;
+    }
+
+    if (cartDrawerSubtotal) {
+      cartDrawerSubtotal.textContent = formatINR(subtotal);
+    }
+
+    // Perk progress bar (complimentary shipping threshold: ₹ 1,500)
+    var perkFill = document.querySelector('.elvare-cart-drawer__perk-fill');
+    var perkText = document.querySelector('.elvare-cart-drawer__perk-text');
+    if (perkFill && perkText) {
+      if (subtotal >= 1500) {
+        perkFill.style.width = '100%';
+        perkText.innerHTML = '<span>✦</span> COMPLIMENTARY EXPRESS SHIPPING UNLOCKED';
+      } else if (subtotal > 0) {
+        var pct = Math.min(100, Math.round((subtotal / 1500) * 100));
+        perkFill.style.width = pct + '%';
+        var remaining = 1500 - subtotal;
+        perkText.innerHTML = '<span>✦</span> ADD ₹' + remaining.toLocaleString('en-IN') + ' FOR COMPLIMENTARY SHIPPING';
+      } else {
+        perkFill.style.width = '0%';
+        perkText.innerHTML = '<span>✦</span> COMPLIMENTARY EXPRESS SHIPPING ON ORDERS ₹1,500+';
+      }
+    }
+
+    if (cart.length === 0) {
+      if (cartItemsList) {
+        cartItemsList.innerHTML = '';
+        cartItemsList.style.display = 'none';
+      }
+      if (cartEmptyView) cartEmptyView.classList.add('is-visible');
+      if (cartFooter) cartFooter.style.display = 'none';
+      if (cartBonus) cartBonus.style.display = 'none';
+    } else {
+      if (cartEmptyView) cartEmptyView.classList.remove('is-visible');
+      if (cartFooter) cartFooter.style.display = 'block';
+      if (cartBonus) cartBonus.style.display = 'flex';
+      if (cartItemsList) {
+        cartItemsList.style.display = 'block';
+        var html = '';
+        for (var i = 0; i < cart.length; i++) {
+          var item = cart[i];
+          var key = item.cartKey || item.id;
+          var linePrice = (item.price * item.qty).toLocaleString('en-IN');
+          var detailUrl = 'product-details.html?id=' + encodeURIComponent(item.id);
+          html += '<div class="elvare-cart-item" data-product-id="' + item.id + '" data-cart-key="' + key + '">' +
+            '<a href="' + detailUrl + '" class="elvare-cart-item__media elvare-cart-item__media-link" aria-label="View ' + item.name + '">' +
+              '<img src="' + item.image + '" alt="' + item.name + '" width="76" height="76" class="elvare-cart-item__img">' +
+            '</a>' +
+            '<div class="elvare-cart-item__details">' +
+              '<div class="elvare-cart-item__header-row">' +
+                '<h3 class="elvare-cart-item__name"><a href="' + detailUrl + '" class="elvare-cart-item__name-link">' + item.name + '</a></h3>' +
+                '<button type="button" class="elvare-cart-item__remove" data-action="remove" data-key="' + key + '" aria-label="Remove ' + item.name + '">' +
+                  '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">' +
+                    '<line x1="18" y1="6" x2="6" y2="18"></line>' +
+                    '<line x1="6" y1="6" x2="18" y2="18"></line>' +
+                  '</svg>' +
+                '</button>' +
+              '</div>' +
+              '<div class="elvare-cart-item__variant">' + item.variant + '</div>' +
+              '<div class="elvare-cart-item__bottom-row">' +
+                '<div class="elvare-cart-item__qty">' +
+                  '<button type="button" class="elvare-cart-qty-btn" data-action="decrease" data-key="' + key + '" aria-label="Decrease quantity">−</button>' +
+                  '<span class="elvare-cart-qty-val">' + item.qty + '</span>' +
+                  '<button type="button" class="elvare-cart-qty-btn" data-action="increase" data-key="' + key + '" aria-label="Increase quantity">+</button>' +
+                '</div>' +
+                '<div class="elvare-cart-item__price">₹ ' + linePrice + '.00</div>' +
+              '</div>' +
+            '</div>' +
+          '</div>';
+        }
+        cartItemsList.innerHTML = html;
+      }
+    }
+
+    // Keep full Cart Page in live sync if present
+    renderCartPage();
+  }
+
+  function renderCartPage() {
+    var pageItemsEl = document.getElementById('cartPageItems');
+    if (!pageItemsEl) return;
+
+    var layoutEl = document.getElementById('cartPageLayout');
+    var emptyEl = document.getElementById('cartPageEmpty');
+    var countEl = document.getElementById('cartPageCount');
+    var subEl = document.getElementById('cartPageSubtotal');
+    var discountRow = document.getElementById('cartPageDiscountRow');
+    var discountLabel = document.getElementById('cartPageDiscountLabel');
+    var discountVal = document.getElementById('cartPageDiscountVal');
+    var shippingEl = document.getElementById('cartPageShipping');
+    var totalEl = document.getElementById('cartPageTotal');
+    var perkFill = document.getElementById('cartPagePerkFill');
+    var perkText = document.getElementById('cartPagePerkText');
+    var perkPctEl = document.getElementById('cartPagePerkPct');
+
+    var totalQty = 0;
+    var subtotal = 0;
+    cart.forEach(function (it) {
+      totalQty += it.qty;
+      subtotal += (it.price * it.qty);
+    });
+
+    if (countEl) {
+      countEl.textContent = totalQty + (totalQty === 1 ? ' Creation in Your Bag' : ' Creations in Your Bag');
+    }
+
+    if (perkFill && perkText) {
+      if (subtotal >= 1500) {
+        perkFill.style.width = '100%';
+        perkText.innerHTML = '✦ COMPLIMENTARY EXPRESS SHIPPING UNLOCKED';
+        if (perkPctEl) perkPctEl.textContent = '100%';
+      } else if (subtotal > 0) {
+        var pct = Math.min(100, Math.round((subtotal / 1500) * 100));
+        perkFill.style.width = pct + '%';
+        perkText.innerHTML = '✦ ADD ₹' + (1500 - subtotal).toLocaleString('en-IN') + ' MORE FOR COMPLIMENTARY EXPRESS SHIPPING';
+        if (perkPctEl) perkPctEl.textContent = pct + '%';
+      } else {
+        perkFill.style.width = '0%';
+        perkText.innerHTML = '✦ COMPLIMENTARY EXPRESS SHIPPING ON ORDERS ABOVE ₹1,500';
+        if (perkPctEl) perkPctEl.textContent = '0%';
+      }
+    }
+
+    if (cart.length === 0) {
+      if (layoutEl) layoutEl.style.display = 'none';
+      if (emptyEl) emptyEl.style.display = 'block';
+      return;
+    }
+
+    if (layoutEl) layoutEl.style.display = 'grid';
+    if (emptyEl) emptyEl.style.display = 'none';
+
+    var html = '';
+    for (var i = 0; i < cart.length; i++) {
+      var item = cart[i];
+      var key = item.cartKey || item.id;
+      var detailUrl = 'product-details.html?id=' + encodeURIComponent(item.id);
+      var lineTotal = item.price * item.qty;
+
+      html += '<div class="elvare-cart-page-row" data-cart-key="' + key + '">' +
+        '<div class="elvare-cart-page-product">' +
+          '<a href="' + detailUrl + '" class="elvare-cart-page-thumb" aria-label="View ' + item.name + '">' +
+            '<img src="' + item.image + '" alt="' + item.name + '" width="96" height="96">' +
+          '</a>' +
+          '<div class="elvare-cart-page-info">' +
+            '<h3><a href="' + detailUrl + '">' + item.name + '</a></h3>' +
+            '<div class="elvare-cart-page-variant">' + item.variant + '</div>' +
+            '<div class="elvare-cart-page-unit">' + formatINR(item.price) + ' each</div>' +
+          '</div>' +
+        '</div>' +
+        '<div class="elvare-cart-page-qty">' +
+          '<div class="elvare-cart-item__qty">' +
+            '<button type="button" class="elvare-cart-qty-btn" data-action="decrease" data-key="' + key + '" aria-label="Decrease quantity">−</button>' +
+            '<span class="elvare-cart-qty-val">' + item.qty + '</span>' +
+            '<button type="button" class="elvare-cart-qty-btn" data-action="increase" data-key="' + key + '" aria-label="Increase quantity">+</button>' +
+          '</div>' +
+        '</div>' +
+        '<div class="elvare-cart-page-lineprice">' + formatINR(lineTotal) + '</div>' +
+        '<button type="button" class="elvare-cart-page-remove" data-action="remove" data-key="' + key + '" aria-label="Remove ' + item.name + '">' +
+          '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">' +
+            '<line x1="18" y1="6" x2="6" y2="18"></line>' +
+            '<line x1="6" y1="6" x2="18" y2="18"></line>' +
+          '</svg>' +
+        '</button>' +
+      '</div>';
+    }
+    pageItemsEl.innerHTML = html;
+
+    var promo = activePromoCode && PROMO_CODES[activePromoCode] ? PROMO_CODES[activePromoCode] : null;
+    var discountAmount = promo ? Math.round((subtotal * promo.percent) / 100) : 0;
+    var shippingCost = subtotal >= 1500 ? 0 : 149;
+    var grandTotal = Math.max(0, subtotal - discountAmount + shippingCost);
+
+    if (subEl) subEl.textContent = formatINR(subtotal);
+    if (discountRow) {
+      if (promo) {
+        discountRow.style.display = 'flex';
+        if (discountLabel) discountLabel.textContent = promo.label;
+        if (discountVal) discountVal.textContent = '− ' + formatINR(discountAmount);
+      } else {
+        discountRow.style.display = 'none';
+      }
+    }
+    if (shippingEl) {
+      shippingEl.textContent = shippingCost === 0 ? 'COMPLIMENTARY' : formatINR(shippingCost);
+      shippingEl.style.color = shippingCost === 0 ? '#0f7c3e' : '#000000';
+    }
+    if (totalEl) totalEl.textContent = formatINR(grandTotal);
+  }
+
+  function addToCart(product, openDrawer, qtyToAdd) {
+    if (!product) return;
+    var addQty = typeof qtyToAdd === 'number' && qtyToAdd > 0 ? qtyToAdd : 1;
+    var variant = product.variant || '100ml · Eau De Parfum';
+    var key = product.cartKey || (product.id + '__' + variant);
+    var existing = null;
+    for (var i = 0; i < cart.length; i++) {
+      if ((cart[i].cartKey || cart[i].id) === key || (cart[i].id === product.id && cart[i].variant === variant)) {
+        existing = cart[i];
+        break;
+      }
+    }
+    if (existing) {
+      existing.qty += addQty;
+    } else {
+      cart.push({
+        id: product.id,
+        cartKey: key,
+        name: product.name,
+        variant: variant,
+        price: product.price,
+        qty: addQty,
+        image: product.image
+      });
+    }
+    saveCart();
+    renderCart();
+    if (openDrawer !== false) {
+      openCartDrawer();
+    }
+  }
+
+  function updateQty(keyOrId, delta) {
+    for (var i = 0; i < cart.length; i++) {
+      if (cart[i].cartKey === keyOrId || cart[i].id === keyOrId) {
+        cart[i].qty += delta;
+        if (cart[i].qty <= 0) {
+          cart.splice(i, 1);
+        }
+        break;
+      }
+    }
+    saveCart();
+    renderCart();
+  }
+
+  function removeCartItem(keyOrId) {
+    cart = cart.filter(function (it) {
+      return it.cartKey !== keyOrId && it.id !== keyOrId;
+    });
+    saveCart();
+    renderCart();
+  }
+
+  // Initialize Cart UI
+  renderCart();
+
+  // Cart Items Event Delegation (+, -, remove) for both Mini Cart & Full Cart Page
+  function bindCartItemActions(container) {
+    if (!container) return;
+    container.addEventListener('click', function (e) {
+      var btn = e.target.closest('button');
+      if (!btn) return;
+      var action = btn.getAttribute('data-action');
+      var key = btn.getAttribute('data-key') || btn.getAttribute('data-id');
+      if (!action || !key) return;
+
+      if (action === 'increase') {
+        updateQty(key, 1);
+      } else if (action === 'decrease') {
+        updateQty(key, -1);
+      } else if (action === 'remove') {
+        removeCartItem(key);
+      }
+    });
+  }
+
+  bindCartItemActions(cartItemsList);
+  bindCartItemActions(document.getElementById('cartPageItems'));
+
+  // Cart Drawer Open/Close Listeners
+  if (headerCartBtn) {
+    headerCartBtn.addEventListener('click', function (e) {
+      e.preventDefault();
+      openCartDrawer();
+    });
+  }
+
+  if (headerSoulCollectionBtn) {
+    headerSoulCollectionBtn.addEventListener('click', function (e) {
+      var href = headerSoulCollectionBtn.getAttribute('href');
+      if (href && href.startsWith('#')) {
+        var target = document.querySelector(href);
+        if (target) {
+          e.preventDefault();
+          target.scrollIntoView({ behavior: 'smooth' });
+        }
+      }
+    });
+  }
+
+  if (cartCloseBtn) {
+    cartCloseBtn.addEventListener('click', function (e) {
+      e.preventDefault();
+      closeCartDrawer();
+    });
+  }
+
+  if (cartBackdrop) {
+    cartBackdrop.addEventListener('click', function () {
+      closeCartDrawer();
+    });
+  }
+
+  if (cartContinueBtn) {
+    cartContinueBtn.addEventListener('click', function (e) {
+      var href = cartContinueBtn.getAttribute('href');
+      closeCartDrawer();
+      if (href && href.startsWith('#')) {
+        var target = document.querySelector(href);
+        if (target) {
+          e.preventDefault();
+          setTimeout(function () {
+            target.scrollIntoView({ behavior: 'smooth' });
+          }, 300);
+        }
+      }
+    });
+  }
+
+  if (cartCheckoutBtn) {
+    cartCheckoutBtn.addEventListener('click', function () {
+      var modal = document.getElementById('elvareCheckoutModal');
+      if (modal) {
+        closeCartDrawer();
+        modal.classList.add('is-open');
+        return;
+      }
+      window.location.href = 'cart.html';
+    });
+  }
+
+  // ==========================================================================
+  // UNIVERSAL PRODUCT CARD CLICK -> OPEN PRODUCT DETAILS PAGE
+  // ==========================================================================
+  function initProductCardNavigation() {
+    var cards = document.querySelectorAll('.elvare-prod-card, .elvare-collection__card');
+    cards.forEach(function (card) {
+      if (card.dataset.pdpNavInit) return;
+      card.dataset.pdpNavInit = 'true';
+
+      var btn = card.querySelector('[data-add-to-cart], [data-collection-add], [data-product-name]');
+      var prod = resolveProduct(card.getAttribute('data-product-id') ? card : (btn || card));
+      var targetUrl = card.getAttribute('data-product-url') || ('product-details.html?id=' + encodeURIComponent(prod.id));
+
+      card.addEventListener('click', function (e) {
+        if (e.target.closest('button, a, input, select')) return;
+        window.location.href = targetUrl;
+      });
+    });
+  }
+
+  // ==========================================================================
+  // PRODUCT DETAILS PAGE (product-details.html) DYNAMIC CONTROLLER
+  // ==========================================================================
+  function initProductDetailsPage() {
+    var root = document.getElementById('elvarePdpRoot');
+    if (!root) return;
+
+    var params = new URLSearchParams(window.location.search);
+    var requestedId = params.get('id') || 'scarlet-secret';
+    var product = PRODUCT_CATALOG[requestedId] || PRODUCT_CATALOG['scarlet-secret'];
+
+    document.title = product.title + ' — Elvare Paris Haute Parfumerie';
+
+    var breadcrumbCurrent = document.getElementById('pdpBreadcrumbCurrent');
+    var mainImg = document.getElementById('pdpMainImg');
+    var badgeEl = document.getElementById('pdpBadge');
+    var thumbsWrap = document.getElementById('pdpThumbs');
+    var eyebrowEl = document.getElementById('pdpEyebrow');
+    var titleEl = document.getElementById('pdpTitle');
+    var ratingEl = document.getElementById('pdpRatingText');
+    var priceEl = document.getElementById('pdpPrice');
+    var compareEl = document.getElementById('pdpComparePrice');
+    var savePillEl = document.getElementById('pdpSavePill');
+    var descEl = document.getElementById('pdpDesc');
+    var sizesWrap = document.getElementById('pdpSizes');
+    var sizeLabelEl = document.getElementById('pdpSelectedSizeLabel');
+    var qtyValEl = document.getElementById('pdpQtyVal');
+    var qtyDecBtn = document.getElementById('pdpQtyDec');
+    var qtyIncBtn = document.getElementById('pdpQtyInc');
+    var addBtn = document.getElementById('pdpAddBtn');
+    var buyBtn = document.getElementById('pdpBuyNowBtn');
+    var feedbackEl = document.getElementById('pdpFeedback');
+
+    var noteTop = document.getElementById('pdpNoteTop');
+    var noteHeart = document.getElementById('pdpNoteHeart');
+    var noteBase = document.getElementById('pdpNoteBase');
+    var metricLongevity = document.getElementById('pdpMetricLongevity');
+    var metricSillage = document.getElementById('pdpMetricSillage');
+    var metricConc = document.getElementById('pdpMetricConcentration');
+    var metricSeason = document.getElementById('pdpMetricSeason');
+    var storyDesc = document.getElementById('pdpStoryDesc');
+    var showcaseBgEl = document.getElementById('pdpShowcaseBg');
+    var descShowcaseBgEl = document.getElementById('pdpDescShowcaseBg');
+    var relatedGrid = document.getElementById('pdpRelatedGrid');
+
+    var selectedSize = product.sizes[product.sizes.length - 1];
+    // Match default catalog price size
+    for (var sIdx = 0; sIdx < product.sizes.length; sIdx++) {
+      if (product.sizes[sIdx].price === product.price) {
+        selectedSize = product.sizes[sIdx];
+        break;
+      }
+    }
+    var selectedQty = 1;
+
+    if (breadcrumbCurrent) breadcrumbCurrent.textContent = product.title;
+    if (eyebrowEl) eyebrowEl.textContent = product.meta;
+    if (titleEl) titleEl.textContent = product.title;
+    if (ratingEl) ratingEl.textContent = product.rating + ' (' + product.reviews + ' Verified Reviews)';
+    if (descEl) descEl.textContent = product.fullDesc;
+    if (storyDesc) storyDesc.textContent = product.fullDesc + ' Hand-blended and cold-macerated in Grasse, France for 90 days before bottling.';
+
+    if (badgeEl) {
+      badgeEl.textContent = product.badge;
+      badgeEl.className = 'elvare-pdp-badge' + (product.badgeType === 'gold' ? ' elvare-pdp-badge--gold' : '');
+    }
+
+    if (noteTop) noteTop.textContent = product.notes.top;
+    if (noteHeart) noteHeart.textContent = product.notes.heart;
+    if (noteBase) noteBase.textContent = product.notes.base;
+    if (metricLongevity) metricLongevity.textContent = product.metrics.longevity;
+    if (metricSillage) metricSillage.textContent = product.metrics.sillage;
+    if (metricConc) metricConc.textContent = product.metrics.concentration;
+    if (metricSeason) metricSeason.textContent = product.metrics.season;
+
+    // Dynamic full-width background showcase images (separate desktop & mobile)
+    if (showcaseBgEl && product.showcaseBg) {
+      showcaseBgEl.style.setProperty('--pdp-showcase-bg-desktop', 'url("' + product.showcaseBg.desktop + '")');
+      showcaseBgEl.style.setProperty('--pdp-showcase-bg-mobile', 'url("' + product.showcaseBg.mobile + '")');
+    }
+    if (descShowcaseBgEl && product.descShowcaseBg) {
+      descShowcaseBgEl.style.setProperty('--pdp-desc-showcase-desktop', 'url("' + product.descShowcaseBg.desktop + '")');
+      descShowcaseBgEl.style.setProperty('--pdp-desc-showcase-mobile', 'url("' + product.descShowcaseBg.mobile + '")');
+    }
+
+    // Gallery rendering (adaptive layout for 1, 2, 3, 4+ images)
+    var gallery = (product.gallery || []).filter(Boolean);
+    if (!gallery.length && product.image) {
+      gallery = [product.image];
+    }
+    if (mainImg && gallery[0]) {
+      mainImg.src = gallery[0];
+      mainImg.alt = product.title + ' — Elvare Paris';
+    }
+    if (thumbsWrap) {
+      thumbsWrap.innerHTML = '';
+      thumbsWrap.setAttribute('data-thumb-count', String(gallery.length));
+      if (!gallery.length) {
+        thumbsWrap.style.display = 'none';
+      } else {
+        thumbsWrap.style.display = '';
+        gallery.forEach(function (imgSrc, index) {
+          var btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'elvare-pdp-thumb' + (index === 0 ? ' is-active' : '');
+          btn.setAttribute('aria-label', 'View image ' + (index + 1));
+          btn.innerHTML = '<img src="' + imgSrc + '" alt="' + product.title + ' thumbnail ' + (index + 1) + '">';
+          btn.addEventListener('click', function () {
+            if (mainImg) {
+              mainImg.style.opacity = '0.35';
+              setTimeout(function () {
+                mainImg.src = imgSrc;
+                mainImg.style.opacity = '1';
+              }, 120);
+            }
+            thumbsWrap.querySelectorAll('.elvare-pdp-thumb').forEach(function (t) { t.classList.remove('is-active'); });
+            btn.classList.add('is-active');
+          });
+          thumbsWrap.appendChild(btn);
+        });
+      }
+    }
+
+    function updatePriceDisplay() {
+      if (priceEl) priceEl.textContent = formatINR(selectedSize.price);
+      if (compareEl) compareEl.textContent = formatINR(selectedSize.comparePrice);
+      if (savePillEl) {
+        var saved = selectedSize.comparePrice - selectedSize.price;
+        var pct = Math.round((saved / selectedSize.comparePrice) * 100);
+        savePillEl.textContent = 'SAVE ' + pct + '%';
+      }
+      if (sizeLabelEl) sizeLabelEl.textContent = selectedSize.variant;
+    }
+
+    if (sizesWrap) {
+      sizesWrap.innerHTML = '';
+      product.sizes.forEach(function (sz) {
+        var btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'elvare-pdp-size-btn' + (sz.label === selectedSize.label ? ' is-active' : '');
+        btn.innerHTML = '<span>' + sz.label + '</span><small>' + formatINR(sz.price) + '</small>';
+        btn.addEventListener('click', function () {
+          selectedSize = sz;
+          sizesWrap.querySelectorAll('.elvare-pdp-size-btn').forEach(function (b) { b.classList.remove('is-active'); });
+          btn.classList.add('is-active');
+          updatePriceDisplay();
+        });
+        sizesWrap.appendChild(btn);
+      });
+    }
+    updatePriceDisplay();
+
+    if (qtyDecBtn) {
+      qtyDecBtn.addEventListener('click', function () {
+        if (selectedQty > 1) {
+          selectedQty--;
+          if (qtyValEl) qtyValEl.textContent = selectedQty;
+        }
+      });
+    }
+
+    if (qtyIncBtn) {
+      qtyIncBtn.addEventListener('click', function () {
+        if (selectedQty < 10) {
+          selectedQty++;
+          if (qtyValEl) qtyValEl.textContent = selectedQty;
+        }
+      });
+    }
+
+    function buildCartPayload() {
+      return {
+        id: product.id,
+        cartKey: product.id + '__' + selectedSize.variant,
+        name: product.name,
+        variant: selectedSize.variant,
+        price: selectedSize.price,
+        image: product.image
+      };
+    }
+
+    if (addBtn) {
+      addBtn.addEventListener('click', function () {
+        var orig = addBtn.innerHTML;
+        addBtn.disabled = true;
+        addBtn.innerHTML = '<span>ADDING TO BAG...</span><span>✦</span>';
+        setTimeout(function () {
+          addToCart(buildCartPayload(), true, selectedQty);
+          addBtn.innerHTML = '<span>ADDED TO BAG ✓</span><span>→</span>';
+          if (feedbackEl) {
+            feedbackEl.textContent = selectedQty + ' × ' + product.title + ' (' + selectedSize.label + ') added to your bag.';
+          }
+          setTimeout(function () {
+            addBtn.disabled = false;
+            addBtn.innerHTML = orig;
+          }, 1500);
+        }, 250);
+      });
+    }
+
+    if (buyBtn) {
+      buyBtn.addEventListener('click', function () {
+        addToCart(buildCartPayload(), false, selectedQty);
+        window.location.href = 'cart.html';
+      });
+    }
+
+    // Related Creations Grid (show the other 4 products)
+    if (relatedGrid) {
+      var others = Object.keys(PRODUCT_CATALOG).filter(function (k) { return k !== product.id; });
+      var rHtml = '';
+      others.slice(0, 4).forEach(function (key) {
+        var p = PRODUCT_CATALOG[key];
+        var detailUrl = 'product-details.html?id=' + encodeURIComponent(p.id);
+        rHtml += '<article class="elvare-prod-card" data-product-id="' + p.id + '" data-product-url="' + detailUrl + '">' +
+          '<span class="elvare-prod-card__badge' + (p.badgeType === 'gold' ? ' elvare-prod-card__badge--gold' : '') + '">' + p.badge + '</span>' +
+          '<a href="' + detailUrl + '" class="elvare-prod-card__media" aria-label="View ' + p.title + '">' +
+            '<img src="' + p.image + '" alt="' + p.title + ' — Elvare Paris" width="500" height="500" class="elvare-prod-card__img elvare-prod-card__img--primary" loading="lazy">' +
+            '<img src="' + (p.hoverImage || p.image) + '" alt="' + p.title + ' Bottle" width="500" height="500" class="elvare-prod-card__img elvare-prod-card__img--hover" loading="lazy">' +
+          '</a>' +
+          '<div class="elvare-prod-card__content">' +
+            '<span class="elvare-prod-card__meta">' + p.meta + '</span>' +
+            '<h3 class="elvare-prod-card__title"><a href="' + detailUrl + '" class="elvare-prod-card__title-link">' + p.title + '</a></h3>' +
+            '<p class="elvare-prod-card__notes">' + p.shortDesc + '</p>' +
+            '<div class="elvare-prod-card__bottom">' +
+              '<div class="elvare-prod-card__price-wrap">' +
+                '<span class="elvare-prod-card__price">' + formatINR(p.price) + '</span>' +
+                '<span class="elvare-prod-card__price-compare">' + formatINR(p.comparePrice) + '</span>' +
+              '</div>' +
+              '<span class="elvare-prod-card__vol">' + p.sizes[0].label + '</span>' +
+            '</div>' +
+            '<button type="button" class="elvare-prod-card__btn" data-add-to-cart="' + p.id + '" aria-label="Add ' + p.title + ' to Cart">' +
+              '<span>ADD TO BAG</span><span>+</span>' +
+            '</button>' +
+          '</div>' +
+        '</article>';
+      });
+      relatedGrid.innerHTML = rHtml;
+      initAddToCartButtons();
+      initProductCardNavigation();
+    }
+  }
+
+  // ==========================================================================
+  // FULL CART PAGE (cart.html) PROMO CODE, GIFT NOTE & CHECKOUT MODAL
+  // ==========================================================================
+  function initCartPage() {
+    var promoForm = document.getElementById('elvarePromoForm');
+    var promoInput = document.getElementById('elvarePromoInput');
+    var promoMsg = document.getElementById('elvarePromoMsg');
+    var giftNote = document.getElementById('elvareGiftNote');
+    var pageCheckoutBtn = document.getElementById('cartPageCheckoutBtn');
+    var modal = document.getElementById('elvareCheckoutModal');
+    var modalClose = document.getElementById('elvareModalClose');
+    var modalBackdrop = document.getElementById('elvareModalBackdrop');
+    var modalForm = document.getElementById('elvareCheckoutForm');
+    var modalStatus = document.getElementById('elvareCheckoutStatus');
+
+    if (promoInput && activePromoCode) {
+      promoInput.value = activePromoCode;
+      if (promoMsg && PROMO_CODES[activePromoCode]) {
+        promoMsg.textContent = 'Applied: ' + PROMO_CODES[activePromoCode].label;
+        promoMsg.className = 'elvare-promo-msg is-success';
+      }
+    }
+
+    if (promoForm) {
+      promoForm.addEventListener('submit', function (e) {
+        e.preventDefault();
+        var code = promoInput ? promoInput.value.trim().toUpperCase() : '';
+        if (!code) {
+          activePromoCode = '';
+          saveCart();
+          renderCartPage();
+          if (promoMsg) {
+            promoMsg.textContent = 'Promo code cleared.';
+            promoMsg.className = 'elvare-promo-msg';
+          }
+          return;
+        }
+        if (PROMO_CODES[code]) {
+          activePromoCode = code;
+          saveCart();
+          renderCartPage();
+          if (promoMsg) {
+            promoMsg.textContent = '✓ ' + PROMO_CODES[code].label + ' applied to your bag.';
+            promoMsg.className = 'elvare-promo-msg is-success';
+          }
+        } else {
+          if (promoMsg) {
+            promoMsg.textContent = 'Invalid code. Try PARIS20 (20% off) or ELVARE10 (10% off).';
+            promoMsg.className = 'elvare-promo-msg is-error';
+          }
+        }
+      });
+    }
+
+    if (giftNote) {
+      try {
+        giftNote.value = localStorage.getItem('elvare_gift_note_v1') || '';
+        giftNote.addEventListener('input', function () {
+          localStorage.setItem('elvare_gift_note_v1', giftNote.value);
+        });
+      } catch (e) {}
+    }
+
+    function closeCheckoutModal() {
+      if (modal) modal.classList.remove('is-open');
+    }
+
+    if (pageCheckoutBtn && modal) {
+      pageCheckoutBtn.addEventListener('click', function () {
+        if (cart.length === 0) return;
+        modal.classList.add('is-open');
+      });
+    }
+
+    if (modalClose) modalClose.addEventListener('click', closeCheckoutModal);
+    if (modalBackdrop) modalBackdrop.addEventListener('click', closeCheckoutModal);
+
+    if (modalForm) {
+      modalForm.addEventListener('submit', function (e) {
+        e.preventDefault();
+        var nameInput = document.getElementById('checkoutName');
+        var emailInput = document.getElementById('checkoutEmail');
+        var submitBtn = document.getElementById('checkoutConfirmBtn');
+        var orderId = 'ELV-' + Math.floor(100000 + Math.random() * 900000);
+
+        if (submitBtn) {
+          submitBtn.disabled = true;
+          submitBtn.innerHTML = '<span>CONFIRMING ORDER...</span><span>🔒</span>';
+        }
+
+        setTimeout(function () {
+          if (modalStatus) {
+            modalStatus.className = 'elvare-form-status is-success';
+            modalStatus.innerHTML = '<strong>Merci, ' + ((nameInput && nameInput.value) || 'Guest') + '!</strong> Order <strong>' + orderId + '</strong> confirmed. A receipt & tracking link has been sent to ' + ((emailInput && emailInput.value) || 'your email') + '.';
+          }
+          cart = [];
+          activePromoCode = '';
+          saveCart();
+          renderCart();
+          if (submitBtn) {
+            submitBtn.innerHTML = '<span>ORDER CONFIRMED ✓</span><span>✦</span>';
+          }
+        }, 700);
+      });
+    }
+  }
+
+  // ==========================================================================
+  // CONTACT PAGE CONCIERGE FORM (contact.html)
+  // ==========================================================================
+  function initContactPage() {
+    var form = document.getElementById('elvareContactForm');
+    if (!form) return;
+
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var nameEl = document.getElementById('contactName');
+      var emailEl = document.getElementById('contactEmail');
+      var messageEl = document.getElementById('contactMessage');
+      var statusEl = document.getElementById('contactFormStatus');
+      var submitBtn = document.getElementById('contactSubmitBtn');
+
+      var name = nameEl ? nameEl.value.trim() : '';
+      var email = emailEl ? emailEl.value.trim() : '';
+      var message = messageEl ? messageEl.value.trim() : '';
+      var emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+      if (!name || !emailRegex.test(email) || message.length < 6) {
+        if (statusEl) {
+          statusEl.className = 'elvare-form-status is-error';
+          statusEl.textContent = 'Please enter your name, a valid email address, and your message.';
+        }
+        return;
+      }
+
+      var orig = submitBtn.innerHTML;
+      submitBtn.disabled = true;
+      submitBtn.innerHTML = '<span>SENDING TO CONCIERGE...</span><span>✦</span>';
+
+      setTimeout(function () {
+        var ticketId = 'ELV-2026-' + Math.floor(1000 + Math.random() * 9000);
+        submitBtn.innerHTML = '<span>MESSAGE SENT ✓</span><span>→</span>';
+        if (statusEl) {
+          statusEl.className = 'elvare-form-status is-success';
+          statusEl.innerHTML = '<strong>Thank you, ' + name + '.</strong> Our Parisian Concierge has received your inquiry (Ref: <strong>' + ticketId + '</strong>) and will respond within 4 business hours.';
+        }
+        form.reset();
+        setTimeout(function () {
+          submitBtn.disabled = false;
+          submitBtn.innerHTML = orig;
+        }, 2500);
+      }, 600);
+    });
+  }
+
+  // ==========================================================================
+  // UNIFIED ADD-TO-CART INTERACTIONS (COMBO, FEATURED, CURATED & COLLECTION)
+  // ==========================================================================
+  function initAddToCartButtons() {
+    var selectors = ['[data-combo-add]', '[data-featured-add]', '[data-collection-add]', '[data-add-to-cart]'];
+    var buttons = document.querySelectorAll(selectors.join(','));
+
+    buttons.forEach(function (button) {
+      if (button.dataset.cartInitialized) return;
+      button.dataset.cartInitialized = 'true';
+
+      var prod = resolveProduct(button);
+      var card = button.closest('.sarkar-combo__details, .sarkar-featured__info, .elvare-collection__content, .elvare-prod-card');
+      var message = card ? card.querySelector('.sarkar-combo__message, [data-featured-message], .elvare-collection__feedback') : null;
+
+      button.addEventListener('click', function () {
+        var original = button.innerHTML;
+        button.disabled = true;
+        button.style.opacity = '0.75';
+        button.innerHTML = '<span>ADDING...</span>';
+        if (message) message.textContent = '';
+
+        setTimeout(function () {
+          button.innerHTML = '<span>ADDED ✓</span>';
+          if (message) {
+            message.textContent = prod.name + ' added to your bag.';
+            message.style.color = '#16a34a';
+          }
+          addToCart(prod, true);
+
+          setTimeout(function () {
+            button.innerHTML = original;
+            button.disabled = false;
+            button.style.opacity = '';
+            if (message) {
+              setTimeout(function () { message.textContent = ''; }, 3000);
+            }
+          }, 1800);
+        }, 320);
+      });
+    });
+  }
+
+  initAddToCartButtons();
+
+  // ==========================================================================
+  // SECTION 11: SOUL COLLECTION INTERNAL PAGE FILTER & SORT CONTROLLER
+  // ==========================================================================
+  function initCollectionPage() {
+    var grid = document.getElementById('collectionGrid');
+    if (!grid) return;
+
+    var filterButtons = document.querySelectorAll('.elvare-filter-btn');
+    var cards = document.querySelectorAll('.elvare-prod-card');
+    var sortSelect = document.getElementById('collectionSortSelect');
+    var countLabel = document.getElementById('productCountLabel');
+
+    // Filter handling
+    filterButtons.forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        filterButtons.forEach(function (b) { b.classList.remove('is-active'); });
+        btn.classList.add('is-active');
+        var filter = btn.getAttribute('data-filter');
+        var visibleCount = 0;
+
+        cards.forEach(function (card) {
+          var cat = card.getAttribute('data-category');
+          if (filter === 'all' || cat === filter) {
+            card.style.display = 'flex';
+            visibleCount++;
+          } else {
+            card.style.display = 'none';
+          }
+        });
+
+        if (countLabel) {
+          countLabel.textContent = visibleCount + (visibleCount === 1 ? ' Creation' : ' Creations');
+        }
+      });
+    });
+
+    // Sort handling
+    if (sortSelect) {
+      sortSelect.addEventListener('change', function () {
+        var val = this.value;
+        var cardsArray = Array.from(cards);
+
+        if (val === 'price-asc') {
+          cardsArray.sort(function (a, b) {
+            return parseFloat(a.getAttribute('data-price')) - parseFloat(b.getAttribute('data-price'));
+          });
+        } else if (val === 'price-desc') {
+          cardsArray.sort(function (a, b) {
+            return parseFloat(b.getAttribute('data-price')) - parseFloat(a.getAttribute('data-price'));
+          });
+        } else if (val === 'bestselling') {
+          cardsArray.sort(function (a, b) {
+            return parseFloat(b.getAttribute('data-popularity')) - parseFloat(a.getAttribute('data-popularity'));
+          });
+        }
+
+        cardsArray.forEach(function (card) {
+          grid.appendChild(card);
+        });
+      });
+    }
+
+    // Hover preview via query param (?hover=true)
+    try {
+      var params = new URLSearchParams(window.location.search);
+      if (params.get('hover') === 'true') {
+        cards.forEach(function (card) {
+          card.classList.add('is-hovered');
+        });
+      }
+    } catch (e) {}
+  }
+
+  initCollectionPage();
+  initProductCardNavigation();
+  initProductDetailsPage();
+  initCartPage();
+  initContactPage();
+
+  // ==========================================================================
+  // SECTION 7: JOIN NOW / VIP 20% OFF FORM INTERACTION
+  // ==========================================================================
+  var vipForm = document.getElementById('elvare-vip-form');
+  if (vipForm) {
+    vipForm.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var emailInput = document.getElementById('elvare-vip-email');
+      var btn = document.getElementById('elvare-vip-btn');
+      var msg = document.getElementById('elvare-vip-msg');
+      var email = emailInput ? emailInput.value.trim() : '';
+
+      // Simple email validation regex
+      var emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+      if (!email || !emailRegex.test(email)) {
+        if (msg) {
+          msg.textContent = 'Please enter a valid email address.';
+          msg.className = 'elvare-join-banner__message is-error';
+        }
+        if (emailInput) emailInput.focus();
+        return;
+      }
+
+      // Successful subscription
+      btn.disabled = true;
+      btn.style.opacity = '0.75';
+      btn.innerHTML = '<span>JOINING...</span>';
+
+      setTimeout(function () {
+        btn.innerHTML = '<span>JOINED ✓</span>';
+        if (msg) {
+          msg.textContent = 'Welcome to Privé! Use code "PARIS20" at checkout for 20% off.';
+          msg.className = 'elvare-join-banner__message is-success';
+        }
+        if (emailInput) {
+          emailInput.value = '';
+          emailInput.disabled = true;
+          emailInput.placeholder = 'CODE: PARIS20 (20% OFF)';
+        }
+
+        setTimeout(function () {
+          btn.disabled = false;
+          btn.style.opacity = '';
+        }, 2500);
+      }, 500);
+    });
+  }
+
+  // ==========================================================================
+  // SECTION 8: FAQ ACCORDION INTERACTION (SMOOTH EXCLUSIVE EXPANSION)
+  // ==========================================================================
+  var faqItems = document.querySelectorAll('.elvare-faq__item');
+  faqItems.forEach(function (item) {
+    item.addEventListener('toggle', function () {
+      if (item.open) {
+        faqItems.forEach(function (other) {
+          if (other !== item && other.open) {
+            other.removeAttribute('open');
+          }
+        });
+      }
+    });
+  });
+
+  // ==========================================================================
+  // SECTION 5B: CINEMATIC BRAND FILM AUDIO & PLAYBACK CONTROLS
+  // Autoplay, Continuous Loop, Initially Muted with Universal Audio Option
+  // ==========================================================================
+  var filmVideo = document.getElementById('elvareCinematicVideo');
+  var soundBtn = document.getElementById('elvareSoundBtn');
+
+  if (filmVideo && soundBtn) {
+    var iconMuted = soundBtn.querySelector('.elvare-film__sound-icon--muted');
+    var iconActive = soundBtn.querySelector('.elvare-film__sound-icon--active');
+    var soundLabel = soundBtn.querySelector('.elvare-film__sound-label');
+
+    function updateSoundUI(isMuted) {
+      if (isMuted) {
+        if (iconMuted) iconMuted.style.display = 'inline-flex';
+        if (iconActive) iconActive.style.display = 'none';
+        if (soundLabel) soundLabel.textContent = 'SOUND OFF';
+        soundBtn.classList.remove('elvare-film__sound-toggle--active');
+        soundBtn.setAttribute('aria-label', 'Turn sound on');
+        soundBtn.setAttribute('title', 'Turn sound on');
+      } else {
+        if (iconMuted) iconMuted.style.display = 'none';
+        if (iconActive) iconActive.style.display = 'inline-flex';
+        if (soundLabel) soundLabel.textContent = 'SOUND ON';
+        soundBtn.classList.add('elvare-film__sound-toggle--active');
+        soundBtn.setAttribute('aria-label', 'Turn sound off');
+        soundBtn.setAttribute('title', 'Turn sound off');
+      }
+    }
+
+    function handleSoundToggle(e) {
+      if (e) {
+        e.stopPropagation();
+      }
+
+      if (filmVideo.muted || filmVideo.volume === 0) {
+        // Universal unmute: essential for Safari, iOS, and Chromium
+        filmVideo.defaultMuted = false;
+        filmVideo.removeAttribute('muted');
+        filmVideo.muted = false;
+        filmVideo.volume = 1.0;
+
+        // Ensure active playback
+        var playPromise = filmVideo.play();
+        if (playPromise !== undefined) {
+          playPromise.then(function () {
+            updateSoundUI(false);
+          }).catch(function (err) {
+            console.warn('Playback error on unmute:', err);
+            updateSoundUI(false);
+          });
+        } else {
+          updateSoundUI(false);
+        }
+      } else {
+        filmVideo.muted = true;
+        updateSoundUI(true);
+      }
+    }
+
+    // Direct click listener (with touch-action: manipulation on button for instant mobile response)
+    soundBtn.addEventListener('click', handleSoundToggle);
+
+    // Keep UI synced if volume/mute changes externally
+    filmVideo.addEventListener('volumechange', function () {
+      updateSoundUI(filmVideo.muted || filmVideo.volume === 0);
+    });
+
+    // Clicking the video itself also toggles audio
+    filmVideo.addEventListener('click', function (e) {
+      handleSoundToggle(e);
+    });
+
+    // Mobile guard: pause video if on mobile screen (<= 739px)
+    function checkMobilePlayback() {
+      if (window.innerWidth <= 739) {
+        filmVideo.pause();
+        return false;
+      }
+      return true;
+    }
+
+    // Ensure playback stays active when scrolled into view (desktop/tablet only)
+    if ('IntersectionObserver' in window) {
+      var filmObserver = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          if (entry.isIntersecting && filmVideo.paused && checkMobilePlayback()) {
+            filmVideo.play().catch(function () {});
+          }
+        });
+      }, { threshold: 0.01, rootMargin: '200px 0px 200px 0px' });
+      filmObserver.observe(filmVideo);
+    }
+
+    // Guarantee continuous initial autoplay on desktop/tablet
+    function startMutedPlayback() {
+      if (!checkMobilePlayback()) return;
+      filmVideo.muted = true;
+      var p = filmVideo.play();
+      if (p !== undefined) {
+        p.catch(function () {});
+      }
+    }
+    if (filmVideo.readyState >= 2) {
+      startMutedPlayback();
+    } else {
+      filmVideo.addEventListener('loadeddata', startMutedPlayback, { once: true });
+      filmVideo.addEventListener('canplay', startMutedPlayback, { once: true });
+    }
+
+    window.addEventListener('resize', function () {
+      if (window.innerWidth <= 739) {
+        filmVideo.pause();
+      }
+    }, { passive: true });
+  }
+
+  // ==========================================================================
+  // NAVIGATION DRAWER INTERACTIVITY & ESCAPE KEY HANDLER
+  // ==========================================================================
+  if (menuBtn && navDrawer) {
+    menuBtn.addEventListener('click', function (e) {
+      e.preventDefault();
+      e.stopPropagation();
+      openNavDrawer();
+    });
+
+    if (navCloseBtn) {
+      navCloseBtn.addEventListener('click', function (e) {
+        e.preventDefault();
+        e.stopPropagation();
+        closeNavDrawer();
+      });
+    }
+
+    if (navBackdrop) {
+      navBackdrop.addEventListener('click', function () {
+        closeNavDrawer();
+      });
+    }
+
+    // Close drawer when clicking any anchor link inside it and smoothly scroll to target
+    var navLinks = navDrawer.querySelectorAll('a[href^="#"]');
+    navLinks.forEach(function (link) {
+      link.addEventListener('click', function (e) {
+        var targetId = this.getAttribute('href');
+        closeNavDrawer();
+        if (targetId && targetId !== '#') {
+          var targetEl = document.querySelector(targetId);
+          if (targetEl) {
+            e.preventDefault();
+            setTimeout(function () {
+              targetEl.scrollIntoView({ behavior: 'smooth' });
+            }, 300);
+          }
+        }
+      });
+    });
+  }
+
+  // Universal Escape key listener: closes any active drawer
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape') {
+      if (cartDrawer && cartDrawer.classList.contains('is-open')) {
+        closeCartDrawer();
+      }
+      if (navDrawer && navDrawer.classList.contains('is-open')) {
+        closeNavDrawer();
+      }
+    }
+  });
+
+  // Expose key API to window for multi-page integration
+  window.PRODUCT_CATALOG = PRODUCT_CATALOG;
+  window.addToCart = addToCart;
+  window.openCartDrawer = openCartDrawer;
+  window.closeCartDrawer = closeCartDrawer;
+  window.openNavDrawer = openNavDrawer;
+  window.closeNavDrawer = closeNavDrawer;
+  window.renderCart = renderCart;
+  window.initAddToCartButtons = initAddToCartButtons;
+  window.initCollectionPage = initCollectionPage;
+
+  // URL Query Param Support for Verification (?drawer=nav or ?drawer=cart)
+  try {
+    var urlParams = new URLSearchParams(window.location.search);
+    var testDrawer = urlParams.get('drawer');
+    if (testDrawer === 'nav' && navDrawer) {
+      navDrawer.style.transition = 'none';
+      var nContainer = navDrawer.querySelector('.elvare-nav-drawer__container');
+      if (nContainer) nContainer.style.transition = 'none';
+      var nBackdrop = navDrawer.querySelector('.elvare-nav-drawer__backdrop');
+      if (nBackdrop) nBackdrop.style.transition = 'none';
+      openNavDrawer();
+    } else if (testDrawer === 'cart' && cartDrawer) {
+      cartDrawer.style.transition = 'none';
+      var cContainer = cartDrawer.querySelector('.elvare-cart-drawer__container');
+      if (cContainer) cContainer.style.transition = 'none';
+      var cBackdrop = cartDrawer.querySelector('.elvare-cart-drawer__backdrop');
+      if (cBackdrop) cBackdrop.style.transition = 'none';
+      openCartDrawer();
+    }
+  } catch (err) {}
+})();
