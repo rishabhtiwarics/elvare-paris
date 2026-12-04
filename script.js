@@ -198,8 +198,8 @@ if (!customElements.get('sticky-header')) {
         'images/scarlet_secret_hand_campaign.jpg'
       ],
       showcaseBg: {
-        desktop: 'images/Scarlet Secret large.png',
-        mobile: 'images/Scarlet Secret mobile.png'
+        desktop: 'images/scarlet_secret_showcase_large.png',
+        mobile: 'images/scarlet_secret_showcase_mobile.png'
       },
       descShowcaseBg: {
         desktop: 'images/scarlet_secret_featured.webp',
@@ -246,8 +246,8 @@ if (!customElements.get('sticky-header')) {
         'images/wild_soul_car_campaign.jpg'
       ],
       showcaseBg: {
-        desktop: 'images/Wild Soul large.png',
-        mobile: 'images/Wild Soul mobile.png'
+        desktop: 'images/wild_soul_showcase_large.png',
+        mobile: 'images/wild_soul_showcase_mobile.png'
       },
       descShowcaseBg: {
         desktop: 'images/wild_soul_featured.webp',
@@ -294,8 +294,8 @@ if (!customElements.get('sticky-header')) {
         'images/scarlet_secret_faq_campaign.jpg'
       ],
       showcaseBg: {
-        desktop: 'images/Noble Vice large.png',
-        mobile: 'images/Noble Vice mobile.png'
+        desktop: 'images/noble_vice_showcase_large.png',
+        mobile: 'images/noble_vice_showcase_mobile.png'
       },
       descShowcaseBg: {
         desktop: 'images/noble_vice_model.webp',
@@ -342,8 +342,8 @@ if (!customElements.get('sticky-header')) {
         'images/musk_prive_mobile_banner.jpg'
       ],
       showcaseBg: {
-        desktop: 'images/Musk Privé large.png',
-        mobile: 'images/Musk Privé mobile.png'
+        desktop: 'images/musk_prive_showcase_large.png',
+        mobile: 'images/musk_prive_showcase_mobile.png'
       },
       descShowcaseBg: {
         desktop: 'images/musk_prive_pedestal.webp',
@@ -390,8 +390,8 @@ if (!customElements.get('sticky-header')) {
         'images/musk_prive_banner.webp'
       ],
       showcaseBg: {
-        desktop: 'images/Parisian Coffretlarge.png',
-        mobile: 'images/Parisian Coffretmobile.png'
+        desktop: 'images/parisian_coffret_showcase_large.png',
+        mobile: 'images/parisian_coffret_showcase_mobile.png'
       },
       descShowcaseBg: {
         desktop: 'images/discovery_set_box.webp',
