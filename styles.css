@@ -7326,17 +7326,66 @@ body.elvare-inner-page {
   }
 
   .elvare-cart-page-row {
-    grid-template-columns: 1fr auto;
-    gap: 12px;
+    position: relative;
+    grid-template-columns: auto 1fr;
+    align-items: center;
+    gap: 14px 12px;
+    padding: 18px 0;
   }
 
   .elvare-cart-page-product {
     grid-column: 1 / -1;
+    align-items: flex-start;
+    gap: 14px;
+    padding-right: 40px;
   }
 
   .elvare-cart-page-thumb {
     width: 76px;
     height: 76px;
+  }
+
+  .elvare-cart-page-info {
+    min-width: 0;
+    flex: 1;
+  }
+
+  .elvare-cart-page-info h3 {
+    font-size: 12.5px;
+    line-height: 1.35;
+    margin-bottom: 4px;
+  }
+
+  .elvare-cart-page-variant {
+    font-size: 11.5px;
+    margin-bottom: 4px;
+  }
+
+  .elvare-cart-page-unit {
+    font-size: 10.5px;
+    color: #666666;
+  }
+
+  .elvare-cart-page-qty {
+    grid-column: 1;
+    justify-self: start;
+  }
+
+  .elvare-cart-page-lineprice {
+    grid-column: 2;
+    justify-self: end;
+    text-align: right;
+    font-size: 13.5px;
+    white-space: nowrap;
+  }
+
+  .elvare-cart-page-remove {
+    position: absolute;
+    top: 18px;
+    right: 0;
+    width: 30px;
+    height: 30px;
+    background: #ffffff;
   }
 
   .elvare-form-grid {
