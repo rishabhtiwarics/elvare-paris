@@ -13,7 +13,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@200;300;400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=20261202_v2">
+  <link rel="stylesheet" href="styles.css?v=20261204_v12">
 
   <style>
     .elvare-nav-drawer, .elvare-cart-drawer { visibility: hidden !important; }
@@ -26,9 +26,38 @@
   <!-- ANNOUNCEMENT BAR -->
   <div class="announcement-bar-section">
     <div class="announcement-bar color-scheme-4 gradient focus-inset" role="region" aria-label="Announcement">
-      <p class="announcement-bar__message">
-        <span>BEST OFFERS APPLIED AT CHECKOUT · HANDCRAFTED FRENCH PARFUMERIE</span>
-      </p>
+      <div class="announcement-bar__marquee">
+        <div class="announcement-bar__track">
+          <div class="announcement-bar__group">
+            <span class="announcement-bar__message">BEST OFFERS APPLIED AT CHECKOUT</span>
+            <span class="announcement-bar__sep" aria-hidden="true">✦</span>
+            <span class="announcement-bar__message">COMPLIMENTARY EXPRESS SHIPPING ABOVE ₹1,500</span>
+            <span class="announcement-bar__sep" aria-hidden="true">✦</span>
+            <span class="announcement-bar__message">FREE 5ML DISCOVERY VIAL WITH EVERY ORDER</span>
+            <span class="announcement-bar__sep" aria-hidden="true">✦</span>
+            <span class="announcement-bar__message">HANDCRAFTED FRENCH PARFUMERIE · GRASSE ESSENCES</span>
+            <span class="announcement-bar__sep" aria-hidden="true">✦</span>
+            <span class="announcement-bar__message">90-DAY COLD MACERATION · 12+ HR SILLAGE</span>
+            <span class="announcement-bar__sep" aria-hidden="true">✦</span>
+            <span class="announcement-bar__message">USE CODE PARIS20 FOR 20% OFF</span>
+            <span class="announcement-bar__sep" aria-hidden="true">✦</span>
+          </div>
+          <div class="announcement-bar__group" aria-hidden="true">
+            <span class="announcement-bar__message">BEST OFFERS APPLIED AT CHECKOUT</span>
+            <span class="announcement-bar__sep">✦</span>
+            <span class="announcement-bar__message">COMPLIMENTARY EXPRESS SHIPPING ABOVE ₹1,500</span>
+            <span class="announcement-bar__sep">✦</span>
+            <span class="announcement-bar__message">FREE 5ML DISCOVERY VIAL WITH EVERY ORDER</span>
+            <span class="announcement-bar__sep">✦</span>
+            <span class="announcement-bar__message">HANDCRAFTED FRENCH PARFUMERIE · GRASSE ESSENCES</span>
+            <span class="announcement-bar__sep">✦</span>
+            <span class="announcement-bar__message">90-DAY COLD MACERATION · 12+ HR SILLAGE</span>
+            <span class="announcement-bar__sep">✦</span>
+            <span class="announcement-bar__message">USE CODE PARIS20 FOR 20% OFF</span>
+            <span class="announcement-bar__sep">✦</span>
+          </div>
+        </div>
+      </div>
     </div>
   </div>
 
@@ -109,7 +138,7 @@
             </li>
             <li class="elvare-nav-drawer__item">
               <a href="contact.html" class="elvare-nav-drawer__link">
-                <div class="elvare-nav-drawer__link-left"><span class="elvare-nav-drawer__link-num">04</span><span class="elvare-nav-drawer__link-text">Contact</span><span class="elvare-nav-drawer__link-badge">CONCIERGE</span></div>
+                <div class="elvare-nav-drawer__link-left"><span class="elvare-nav-drawer__link-num">04</span><span class="elvare-nav-drawer__link-text">Contact</span></div>
                 <span class="elvare-nav-drawer__link-arrow"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"></polyline></svg></span>
               </a>
             </li>
@@ -204,9 +233,12 @@
     </div>
   </div>
 
-  <!-- EDITORIAL HERO (EXACT IMAGE HEIGHT, NO OVERLAY, BOTTOM CENTER TEXT) -->
+  <!-- EDITORIAL HERO (DESKTOP: BOTTOM CENTER TEXT, MOBILE: aboutheromobile.png + TOP CENTER TEXT) -->
   <section class="elvare-about-hero" aria-label="La Maison Elvare Paris">
-    <img src="images/abouthero.png" alt="Elvare Paris Haute Parfumerie Collection" class="elvare-about-hero__bg-img" decoding="async">
+    <picture class="elvare-about-hero__picture">
+      <source media="(max-width: 768px)" srcset="images/aboutheromobile.png">
+      <img src="images/abouthero.png" alt="Elvare Paris Haute Parfumerie Collection" class="elvare-about-hero__bg-img" decoding="async">
+    </picture>
     <div class="elvare-about-hero__content">
       <p class="elvare-about-hero__eyebrow">LA MAISON ELVARE · EST. PARIS</p>
       <h1 class="elvare-about-hero__title">Rare French Perfumery</h1>
@@ -232,6 +264,74 @@
         <strong>100%</strong>
         <span>IFRA &amp; Cruelty-Free</span>
       </div>
+    </div>
+  </section>
+
+  <!-- MAISON STORY, MISSION & VISION BENTO SECTION -->
+  <section class="elvare-about-bento" aria-label="Maison Elvare Story, Mission and Vision">
+    <div class="elvare-about-bento__container">
+
+      <!-- TOP ROW: MAISON STORY + EDITORIAL IMAGE -->
+      <div class="elvare-about-bento__top">
+        <article class="elvare-about-bento__card elvare-about-bento__story">
+          <div class="elvare-about-bento__pill">
+            <span class="elvare-about-bento__pill-icon" aria-hidden="true">
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M12 2L14.4 9.6L22 12L14.4 14.4L12 22L9.6 14.4L2 12L9.6 9.6L12 2Z"/>
+              </svg>
+            </span>
+            <span>Maison Elvare</span>
+          </div>
+
+          <h2 class="elvare-about-bento__headline">Luxury fragrance made to leave a lasting impression.</h2>
+
+          <div class="elvare-about-bento__copy">
+            <p>Elvare Paris creates premium perfumes for men, women and unisex fragrance lovers, blending refined florals, warm woods, sensual musk and modern fragrance notes.</p>
+            <p>From everyday scents to memorable occasions, each long lasting perfume is crafted to complement your personality and become part of your signature.</p>
+          </div>
+        </article>
+
+        <figure class="elvare-about-bento__media">
+          <img
+            src="images/visionimg.png"
+            alt="Elvare Paris fragrance ingredients"
+            class="elvare-about-bento__img"
+            width="1402"
+            height="1122"
+            loading="lazy"
+            decoding="async"
+          >
+        </figure>
+      </div>
+
+      <!-- BOTTOM ROW: MISSION & VISION CARDS -->
+      <div class="elvare-about-bento__bottom">
+        <article class="elvare-about-bento__card elvare-about-bento__mv">
+          <div class="elvare-about-bento__mv-icon" aria-hidden="true">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="9"></circle>
+              <circle cx="12" cy="12" r="5"></circle>
+              <circle cx="12" cy="12" r="1.5" fill="currentColor"></circle>
+            </svg>
+          </div>
+          <span class="elvare-about-bento__mv-label">Mission</span>
+          <h3 class="elvare-about-bento__mv-title">To make premium fragrance feel personal.</h3>
+          <p class="elvare-about-bento__mv-desc">We create premium perfumes for men, women and unisex fragrance lovers, crafted with distinctive notes and a lasting fragrance experience that fits effortlessly into everyday life.</p>
+        </article>
+
+        <article class="elvare-about-bento__card elvare-about-bento__mv">
+          <div class="elvare-about-bento__mv-icon" aria-hidden="true">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7-11-7-11-7z"></path>
+              <circle cx="12" cy="12" r="3"></circle>
+            </svg>
+          </div>
+          <span class="elvare-about-bento__mv-label">Vision</span>
+          <h3 class="elvare-about-bento__mv-title">To make modern luxury fragrance more personal.</h3>
+          <p class="elvare-about-bento__mv-desc">Our vision is to build a fragrance brand where quality, individuality and timeless scents come together - making every perfume for men and women a memorable part of your story.</p>
+        </article>
+      </div>
+
     </div>
   </section>
 
@@ -453,13 +553,12 @@
     </section>
   </div>
 
-  <!-- EDITORIAL EMERGE SECTION (MATCHES HOME SECTION 9) -->
-  <section class="shopify-section elvare-emerge-section">
+  <!-- EDITORIAL EMERGE SECTION (ABOUT PAGE EXCLUSIVE) -->
+  <section class="shopify-section elvare-emerge-section elvare-emerge-section--about">
     <div class="elvare-emerge-container">
       <picture class="elvare-emerge__picture">
-        <source media="(max-width: 739px)" type="image/webp" srcset="images/footer_model_emerge_mobile@2x.webp 2x, images/footer_model_emerge_mobile.webp 1x">
-        <source type="image/webp" srcset="images/footer_model_emerge@4x.webp 4096w, images/footer_model_emerge@2x.webp 2048w, images/footer_model_emerge_lossless.webp 1024w" sizes="100vw">
-        <img src="images/footer_model_emerge@2x.png" alt="ELVARE PARIS — Haute Parfumerie" class="elvare-emerge__img" width="2048" height="1152" decoding="async">
+        <source media="(max-width: 739px)" srcset="images/footeraboutmobile.png">
+        <img src="images/footeraboutlarge.png" alt="ELVARE PARIS — Haute Parfumerie" class="elvare-emerge__img" width="1774" height="887" loading="lazy" decoding="async">
       </picture>
     </div>
   </section>
