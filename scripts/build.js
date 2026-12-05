@@ -13,6 +13,8 @@ const HTML_PAGES = [
   'contact.html',
   'cart.html',
   'product-details.html',
+  'privacy-policy.html',
+  'terms.html',
   '404.html'
 ];
 

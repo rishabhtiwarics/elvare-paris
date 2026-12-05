@@ -1716,6 +1716,54 @@ if (!customElements.get('sticky-header')) {
   window.initAddToCartButtons = initAddToCartButtons;
   window.initCollectionPage = initCollectionPage;
 
+  // Legal Pages: TOC Scrollspy & Mobile Section Jump Select
+  if (document.body.classList.contains('elvare-legal-page')) {
+    var legalSections = Array.prototype.slice.call(document.querySelectorAll('.elvare-legal-section[id]'));
+    var tocLinks = Array.prototype.slice.call(document.querySelectorAll('.elvare-legal-toc__link'));
+    var jumpSelect = document.getElementById('legalSectionJump');
+
+    var setActiveLegalSection = function (id) {
+      if (!id) return;
+      tocLinks.forEach(function (link) {
+        var isMatch = link.getAttribute('href') === '#' + id;
+        link.classList.toggle('is-active', isMatch);
+      });
+      if (jumpSelect && jumpSelect.value !== id) {
+        jumpSelect.value = id;
+      }
+    };
+
+    if (jumpSelect) {
+      jumpSelect.addEventListener('change', function () {
+        var target = document.getElementById(this.value);
+        if (target) {
+          target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          setActiveLegalSection(this.value);
+        }
+      });
+    }
+
+    if (legalSections.length && 'IntersectionObserver' in window) {
+      var legalObserver = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          if (entry.isIntersecting) {
+            setActiveLegalSection(entry.target.id);
+          }
+        });
+      }, { rootMargin: '-18% 0px -68% 0px', threshold: 0 });
+
+      legalSections.forEach(function (sec) {
+        legalObserver.observe(sec);
+      });
+    }
+
+    if (window.location.hash) {
+      setActiveLegalSection(window.location.hash.replace('#', ''));
+    } else if (legalSections.length) {
+      setActiveLegalSection(legalSections[0].id);
+    }
+  }
+
   // URL Query Param Support for Verification (?drawer=nav or ?drawer=cart)
   try {
     var urlParams = new URLSearchParams(window.location.search);
