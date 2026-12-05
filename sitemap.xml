@@ -44,4 +44,8 @@
     <loc>https://elvareparis.com/terms.html</loc>
     <priority>0.6</priority>
   </url>
+  <url>
+    <loc>https://elvareparis.com/become-a-distributor.html</loc>
+    <priority>0.8</priority>
+  </url>
 </urlset>

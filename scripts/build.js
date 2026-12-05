@@ -15,6 +15,7 @@ const HTML_PAGES = [
   'product-details.html',
   'privacy-policy.html',
   'terms.html',
+  'become-a-distributor.html',
   '404.html'
 ];
 

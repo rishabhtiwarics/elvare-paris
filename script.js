@@ -1764,6 +1764,72 @@ if (!customElements.get('sticky-header')) {
     }
   }
 
+  // Become a Distributor Page: Enquiry Form Validation & Section Scrollspy
+  if (document.body.classList.contains('elvare-distributor-page')) {
+    var distForm = document.getElementById('elvareDistributorForm');
+    if (distForm) {
+      distForm.addEventListener('submit', function (e) {
+        e.preventDefault();
+        var fullName = (document.getElementById('distFullName') || {}).value || '';
+        var company = (document.getElementById('distCompany') || {}).value || '';
+        var email = (document.getElementById('distEmail') || {}).value || '';
+        var phone = (document.getElementById('distPhone') || {}).value || '';
+        var location = (document.getElementById('distLocation') || {}).value || '';
+        var businessType = (document.getElementById('distBusinessType') || {}).value || '';
+        var territory = (document.getElementById('distTerritory') || {}).value || '';
+        var statusEl = document.getElementById('distFormStatus');
+        var submitBtn = document.getElementById('distSubmitBtn');
+
+        var emailValid = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim());
+
+        if (!fullName.trim() || !company.trim() || !emailValid || !phone.trim() || !location.trim() || !businessType.trim() || !territory.trim()) {
+          if (statusEl) {
+            statusEl.className = 'elvare-form-status is-error';
+            statusEl.textContent = 'Please complete all required fields (*) with a valid email address before submitting.';
+          }
+          return;
+        }
+
+        if (submitBtn) {
+          submitBtn.disabled = true;
+          submitBtn.innerHTML = '<span>SENDING ENQUIRY...</span><span>→</span>';
+        }
+
+        setTimeout(function () {
+          if (statusEl) {
+            statusEl.className = 'elvare-form-status is-success';
+            statusEl.textContent = 'Thank you, ' + fullName.trim() + '. Your distributor enquiry for ' + company.trim() + ' has been received. Our commercial team will review your profile and respond within 1–2 business days.';
+          }
+          distForm.reset();
+          if (submitBtn) {
+            submitBtn.disabled = false;
+            submitBtn.innerHTML = '<span>SEND MY ENQUIRY</span><span>→</span>';
+          }
+        }, 450);
+      });
+    }
+
+    var distNavTabs = Array.prototype.slice.call(document.querySelectorAll('.elvare-dist-nav-tab'));
+    var distSections = distNavTabs
+      .map(function (tab) { return document.querySelector(tab.getAttribute('href')); })
+      .filter(Boolean);
+
+    if (distSections.length && 'IntersectionObserver' in window) {
+      var distObserver = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          if (entry.isIntersecting) {
+            var id = '#' + entry.target.id;
+            distNavTabs.forEach(function (t) {
+              t.classList.toggle('is-active', t.getAttribute('href') === id);
+            });
+          }
+        });
+      }, { rootMargin: '-20% 0px -65% 0px', threshold: 0 });
+
+      distSections.forEach(function (sec) { distObserver.observe(sec); });
+    }
+  }
+
   // URL Query Param Support for Verification (?drawer=nav or ?drawer=cart)
   try {
     var urlParams = new URLSearchParams(window.location.search);
