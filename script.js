@@ -1170,7 +1170,6 @@ if (!customElements.get('sticky-header')) {
           '<div class="elvare-prod-card__content">' +
             '<span class="elvare-prod-card__meta">' + p.meta + '</span>' +
             '<h3 class="elvare-prod-card__title"><a href="' + detailUrl + '" class="elvare-prod-card__title-link">' + p.title + '</a></h3>' +
-            '<p class="elvare-prod-card__notes">' + p.shortDesc + '</p>' +
             '<div class="elvare-prod-card__bottom">' +
               '<div class="elvare-prod-card__price-wrap">' +
                 '<span class="elvare-prod-card__price">' + formatINR(p.price) + '</span>' +

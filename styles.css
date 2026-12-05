@@ -4896,22 +4896,15 @@ body.elvare-collection-page {
   letter-spacing: 0.04em;
   color: #000000;
   text-transform: uppercase;
-  margin: 0 0 6px 0;
+  margin: 0 0 12px 0;
   line-height: 1.3;
-}
-
-.elvare-prod-card__notes {
-  font-size: 11.5px;
-  color: #666666;
-  line-height: 1.45;
-  margin-bottom: 14px;
-  flex: 1;
 }
 
 .elvare-prod-card__bottom {
   display: flex;
   align-items: baseline;
   justify-content: space-between;
+  margin-top: auto;
   margin-bottom: 14px;
   padding-top: 10px;
   border-top: 1px dashed #ebebeb;
@@ -5107,10 +5100,6 @@ body.elvare-collection-page {
     white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis;
-  }
-
-  .elvare-prod-card__notes {
-    display: none;
   }
 
   .elvare-prod-card__bottom {
@@ -7547,7 +7536,7 @@ body.elvare-inner-page {
   }
 }
 
-/* Shop Page Editorial Parallax Banner — Full Background, No Overlay, Left-Bottom Only */
+/* Shop Page Editorial Parallax Banner — Full Background, No Overlay, Vertically Centered Left */
 body.elvare-shop-page .elvare-banner-section {
   position: relative;
   width: 100%;
@@ -7559,7 +7548,7 @@ body.elvare-shop-page .elvare-banner-section {
   background-repeat: no-repeat;
   background-attachment: fixed;
   display: flex;
-  align-items: flex-end;
+  align-items: center;
   justify-content: flex-start;
   padding: 0;
   margin: 0;
@@ -7574,7 +7563,7 @@ body.elvare-shop-page .elvare-banner__inner {
   padding: clamp(40px, 5vw, 64px) 40px;
   box-sizing: border-box;
   display: flex;
-  align-items: flex-end;
+  align-items: center;
   justify-content: flex-start;
 }
 
@@ -8792,14 +8781,6 @@ body.elvare-distributor-page .elvare-shop-marquee__sep {
   padding: 18px 16px 20px;
 }
 
-.elvare-dist-portfolio-grid .elvare-prod-card__notes {
-  display: block;
-  font-size: 12px;
-  line-height: 1.55;
-  color: #555555;
-  margin-bottom: 14px;
-}
-
 .elvare-dist-portfolio-grid .elvare-prod-card__bottom {
   margin-bottom: 14px;
 }
@@ -9351,13 +9332,6 @@ body.elvare-distributor-page .elvare-shop-marquee__sep {
   .elvare-dist-portfolio-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 12px 10px;
-  }
-
-  .elvare-dist-portfolio-grid .elvare-prod-card__notes {
-    display: block;
-    font-size: 10.5px;
-    line-height: 1.45;
-    margin-bottom: 10px;
   }
 
   .elvare-dist-portfolio-vol {
