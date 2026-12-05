@@ -1,0 +1,67 @@
+﻿<header class="elvare-collection-hero">
+  <nav class="elvare-breadcrumbs" aria-label="Breadcrumb"><a href="{{ routes.root_url }}">Home</a><span class="sep">/</span><span class="current">{{ collection.title | escape }}</span></nav>
+  <div class="elvare-collection-hero__top">
+    <p class="elvare-collection-hero__eyebrow"><span></span>LA BOUTIQUE · PARIS<span></span></p>
+    <h1 class="elvare-collection-hero__title">{{ collection.title | escape }}</h1>
+    {% if collection.description != blank %}<div class="elvare-collection-hero__desc">{{ collection.description }}</div>{% endif %}
+  </div>
+</header>
+
+<section class="elvare-collection-toolbar" aria-label="Collection filters and sorting">
+  <div class="elvare-collection-toolbar__inner">
+    <form class="theme-collection-filters" action="{{ collection.url }}" method="get">
+      {% for filter in collection.filters %}
+        <details class="elvare-sort-wrapper">
+          <summary class="elvare-filter-btn">{{ filter.label | escape }}{% if filter.active_values.size > 0 %} ({{ filter.active_values.size }}){% endif %}</summary>
+          <div class="theme-filter-options">
+            {% case filter.type %}
+              {% when 'list' %}
+                {% for value in filter.values %}
+                  <label><input type="checkbox" name="{{ value.param_name }}" value="{{ value.value }}"{% if value.active %} checked{% endif %}{% if value.count == 0 and value.active == false %} disabled{% endif %}> {{ value.label | escape }} ({{ value.count }})</label>
+                {% endfor %}
+              {% when 'price_range' %}
+                <label>{{ cart.currency.iso_code }}<input name="{{ filter.min_value.param_name }}" type="number" placeholder="From" min="0" max="{{ filter.range_max | divided_by: 100.0 }}" value="{{ filter.min_value.value | money_without_currency | replace: ',', '' }}"></label>
+                <label>{{ cart.currency.iso_code }}<input name="{{ filter.max_value.param_name }}" type="number" placeholder="To" min="0" max="{{ filter.range_max | divided_by: 100.0 }}" value="{{ filter.max_value.value | money_without_currency | replace: ',', '' }}"></label>
+            {% endcase %}
+          </div>
+        </details>
+      {% endfor %}
+      <div class="elvare-toolbar-right">
+        <span class="elvare-product-count">{{ collection.products_count }} Creations</span>
+        <label class="visually-hidden" for="CollectionSort">Sort products</label>
+        <select class="elvare-sort-select" id="CollectionSort" name="sort_by" onchange="this.form.submit()">
+          {% assign sort_by = collection.sort_by | default: collection.default_sort_by %}
+          {% for option in collection.sort_options %}<option value="{{ option.value | escape }}"{% if option.value == sort_by %} selected{% endif %}>{{ option.name | escape }}</option>{% endfor %}
+        </select>
+        <button class="elvare-filter-btn" type="submit">Apply</button>
+      </div>
+    </form>
+  </div>
+</section>
+
+<div class="elvare-collection-main">
+  <div class="elvare-collection-grid" id="collectionGrid">
+    {% paginate collection.products by section.settings.products_per_page %}
+      {% for product in collection.products %}
+        {% render 'product-card', product: product %}
+      {% else %}
+        <p class="theme-empty-state">No products match your selection.</p>
+      {% endfor %}
+      {% if paginate.pages > 1 %}
+        <nav class="theme-pagination" role="navigation" aria-label="Pagination">
+          {% if paginate.previous %}<a href="{{ paginate.previous.url }}" class="elvare-filter-btn">← Previous</a>{% endif %}
+          <span>{{ paginate.current_page }} / {{ paginate.pages }}</span>
+          {% if paginate.next %}<a href="{{ paginate.next.url }}" class="elvare-filter-btn">Next →</a>{% endif %}
+        </nav>
+      {% endif %}
+    {% endpaginate %}
+  </div>
+</div>
+{% schema %}
+{
+  "name": "Collection products",
+  "settings": [
+    { "type": "range", "id": "products_per_page", "label": "Products per page", "min": 4, "max": 40, "step": 4, "default": 20 }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,50 @@
+﻿<footer id="contact" class="elvare-site-footer" role="contentinfo">
+  <div class="elvare-footer-container">
+    <div class="elvare-footer__grid">
+      <div class="elvare-footer__col elvare-footer__col--brand">
+        <a href="{{ routes.root_url }}" class="elvare-footer__logo-link" aria-label="{{ shop.name | escape }} Homepage">
+          <img src="{{ 'elvare_logo.webp' | asset_url }}" alt="{{ shop.name | escape }}" class="elvare-footer__logo-img" width="150" height="56" loading="lazy">
+        </a>
+        <p class="elvare-footer__tagline">{{ section.settings.tagline | escape }}</p>
+        <div class="elvare-footer__socials">
+          {% if section.settings.instagram_url != blank %}<a href="{{ section.settings.instagram_url }}" target="_blank" rel="noopener noreferrer" class="elvare-footer__social-btn" aria-label="Instagram">Instagram</a>{% endif %}
+          {% if section.settings.facebook_url != blank %}<a href="{{ section.settings.facebook_url }}" target="_blank" rel="noopener noreferrer" class="elvare-footer__social-btn" aria-label="Facebook">Facebook</a>{% endif %}
+          {% if section.settings.pinterest_url != blank %}<a href="{{ section.settings.pinterest_url }}" target="_blank" rel="noopener noreferrer" class="elvare-footer__social-btn" aria-label="Pinterest">Pinterest</a>{% endif %}
+        </div>
+      </div>
+      <div class="elvare-footer__col elvare-footer__col--quick-links">
+        <h4 class="elvare-footer__heading">QUICK LINKS</h4>
+        <ul class="elvare-footer__nav-list">
+          {% for link in section.settings.quick_links.links %}<li><a href="{{ link.url }}" class="elvare-footer__nav-link">{{ link.title | escape }}</a></li>{% endfor %}
+        </ul>
+      </div>
+      <div class="elvare-footer__col elvare-footer__col--client-care">
+        <h4 class="elvare-footer__heading">CUSTOMER CARE</h4>
+        <ul class="elvare-footer__nav-list">
+          {% for link in section.settings.customer_links.links %}<li><a href="{{ link.url }}" class="elvare-footer__nav-link">{{ link.title | escape }}</a></li>{% endfor %}
+          <li><a href="{{ routes.account_url }}" class="elvare-footer__nav-link">My Account &amp; Orders</a></li>
+          <li><a href="{{ routes.cart_url }}" class="elvare-footer__nav-link">Shopping Cart</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="elvare-footer__bottom">
+      <div class="elvare-footer__bottom-left"><p class="elvare-footer__copyright">© {{ 'now' | date: '%Y' }} {{ shop.name | escape }}. All rights reserved.</p></div>
+      <div class="elvare-footer__bottom-center"><p class="elvare-footer__credit">{{ section.settings.credit | escape }}</p></div>
+      <div class="elvare-footer__bottom-right"><div class="elvare-footer__payments" aria-label="Accepted payment methods">{{ shop.enabled_payment_types | payment_type_svg_tag }}</div></div>
+    </div>
+  </div>
+</footer>
+{% schema %}
+{
+  "name": "Footer",
+  "settings": [
+    { "type": "text", "id": "tagline", "label": "Tagline", "default": "Rare French perfumery, handcrafted with Parisian poise." },
+    { "type": "link_list", "id": "quick_links", "label": "Quick links", "default": "footer" },
+    { "type": "link_list", "id": "customer_links", "label": "Customer care links" },
+    { "type": "url", "id": "instagram_url", "label": "Instagram URL" },
+    { "type": "url", "id": "facebook_url", "label": "Facebook URL" },
+    { "type": "url", "id": "pinterest_url", "label": "Pinterest URL" },
+    { "type": "text", "id": "credit", "label": "Credit", "default": "Designed By Launchveda" }
+  ]
+}
+{% endschema %}

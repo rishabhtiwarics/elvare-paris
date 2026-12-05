@@ -1,0 +1,570 @@
+﻿<!-- HERO HEADER (MATCHES SHOP PAGE UI) -->
+  <header class="elvare-collection-hero">
+    <nav class="elvare-breadcrumbs" aria-label="Breadcrumb">
+      <a href="{{ routes.root_url }}">Home</a>
+      <span class="sep">/</span>
+      <span class="current">Privacy Policy</span>
+    </nav>
+
+    <div class="elvare-collection-hero__top">
+      <p class="elvare-collection-hero__eyebrow">
+        <span></span>DATA PROTECTION · ELVARE PARIS<span></span>
+      </p>
+      <h1 class="elvare-collection-hero__title">Privacy Policy</h1>
+      <p class="elvare-collection-hero__desc">
+        At Elvare Paris, your privacy matters to us. Learn how we collect, use, store, and safeguard your personal
+        information across our Haute Parfumerie boutique.
+      </p>
+      <div class="elvare-collection-hero__badges">
+        <span class="elvare-collection-hero__badge">✦ 14 Policy Sections</span>
+        <span class="elvare-collection-hero__badge">✦ India DPDP Framework Aligned</span>
+        <span class="elvare-collection-hero__badge">✦ Last Updated: 16-09-2026</span>
+      </div>
+    </div>
+  </header>
+
+  <!-- STICKY POLICY SWITCHER & SECTION JUMP TOOLBAR (MATCHES SHOP TOOLBAR) -->
+  <section class="elvare-collection-toolbar" aria-label="Legal document navigation">
+    <div class="elvare-collection-toolbar__inner">
+      <div class="elvare-filter-group" role="tablist" aria-label="Legal documents">
+        <a href="{{ pages['privacy-policy'].url }}" class="elvare-filter-btn elvare-legal-tab is-active" aria-current="page">Privacy Policy</a>
+        <a href="{{ pages['terms'].url }}" class="elvare-filter-btn elvare-legal-tab">Terms &amp; Conditions</a>
+      </div>
+
+      <div class="elvare-toolbar-right">
+        <span class="elvare-product-count">14 Sections</span>
+        <div class="elvare-sort-wrapper elvare-legal-jump-wrap">
+          <select class="elvare-sort-select" id="legalSectionJump" aria-label="Jump to section">
+            <option value="section-1">01 · Information We Collect</option>
+            <option value="section-2">02 · How We Use Your Information</option>
+            <option value="section-3">03 · Marketing Communications</option>
+            <option value="section-4">04 · Cookies &amp; Technologies</option>
+            <option value="section-5">05 · How We Share Information</option>
+            <option value="section-6">06 · Payment Security</option>
+            <option value="section-7">07 · Order &amp; Delivery Info</option>
+            <option value="section-8">08 · Data Security</option>
+            <option value="section-9">09 · Data Retention</option>
+            <option value="section-10">10 · Choices &amp; Rights</option>
+            <option value="section-11">11 · Third-Party Services</option>
+            <option value="section-12">12 · Children's Privacy</option>
+            <option value="section-13">13 · Changes to Policy</option>
+            <option value="section-14">14 · Contact Us</option>
+          </select>
+          <svg class="elvare-sort-arrow" width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+            stroke-width="2">
+            <polyline points="6 9 12 15 18 9"></polyline>
+          </svg>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- MAIN LEGAL DOCUMENT LAYOUT -->
+  <div class="elvare-legal-main">
+    <div class="elvare-legal-grid">
+
+      <!-- LEFT STICKY TABLE OF CONTENTS & CONCIERGE -->
+      <aside class="elvare-legal-sidebar" aria-label="Table of Contents and Assistance">
+        <div class="elvare-legal-toc">
+          <div class="elvare-legal-toc__header">
+            <h2 class="elvare-legal-toc__title">Table of Contents</h2>
+            <span class="elvare-legal-toc__count">01 – 14</span>
+          </div>
+          <nav class="elvare-legal-toc__nav" aria-label="Privacy Policy Sections">
+            <ul class="elvare-legal-toc__list">
+              <li><a href="#section-1" class="elvare-legal-toc__link is-active"><span class="elvare-legal-toc__num">01</span><span>Information We Collect</span></a></li>
+              <li><a href="#section-2" class="elvare-legal-toc__link"><span class="elvare-legal-toc__num">02</span><span>How We Use Your Information</span></a></li>
+              <li><a href="#section-3" class="elvare-legal-toc__link"><span class="elvare-legal-toc__num">03</span><span>Marketing Communications</span></a></li>
+              <li><a href="#section-4" class="elvare-legal-toc__link"><span class="elvare-legal-toc__num">04</span><span>Cookies &amp; Technologies</span></a></li>
+              <li><a href="#section-5" class="elvare-legal-toc__link"><span class="elvare-legal-toc__num">05</span><span>How We Share Information</span></a></li>
+              <li><a href="#section-6" class="elvare-legal-toc__link"><span class="elvare-legal-toc__num">06</span><span>Payment Security</span></a></li>
+              <li><a href="#section-7" class="elvare-legal-toc__link"><span class="elvare-legal-toc__num">07</span><span>Order &amp; Delivery Info</span></a></li>
+              <li><a href="#section-8" class="elvare-legal-toc__link"><span class="elvare-legal-toc__num">08</span><span>Data Security</span></a></li>
+              <li><a href="#section-9" class="elvare-legal-toc__link"><span class="elvare-legal-toc__num">09</span><span>Data Retention</span></a></li>
+              <li><a href="#section-10" class="elvare-legal-toc__link"><span class="elvare-legal-toc__num">10</span><span>Choices &amp; Rights</span></a></li>
+              <li><a href="#section-11" class="elvare-legal-toc__link"><span class="elvare-legal-toc__num">11</span><span>Third-Party Services</span></a></li>
+              <li><a href="#section-12" class="elvare-legal-toc__link"><span class="elvare-legal-toc__num">12</span><span>Children’s Privacy</span></a></li>
+              <li><a href="#section-13" class="elvare-legal-toc__link"><span class="elvare-legal-toc__num">13</span><span>Changes to Policy</span></a></li>
+              <li><a href="#section-14" class="elvare-legal-toc__link"><span class="elvare-legal-toc__num">14</span><span>Contact Us</span></a></li>
+            </ul>
+          </nav>
+        </div>
+
+        <div class="elvare-legal-assist">
+          <p class="elvare-legal-assist__eyebrow">✦ DATA PRIVACY CONCIERGE</p>
+          <h3 class="elvare-legal-assist__title">Need Assistance?</h3>
+          <p class="elvare-legal-assist__desc">
+            Our customer concierge is available to answer any questions regarding your data privacy.
+          </p>
+          <a href="mailto:support@elvareparis.com" class="elvare-legal-assist__link">
+            <span>support@elvareparis.com</span>
+            <span>→</span>
+          </a>
+        </div>
+      </aside>
+
+      <!-- RIGHT EDITORIAL POLICY CONTENT -->
+      <div class="elvare-legal-content">
+
+        <!-- Intro Block -->
+        <section class="elvare-legal-intro" aria-label="Privacy Commitment">
+          <p class="elvare-legal-intro__eyebrow">ELVARE PARIS · OFFICIAL POLICY</p>
+          <h2 class="elvare-legal-intro__title">Privacy Commitment</h2>
+          <p>
+            At Elvare Paris, your privacy matters to us. This Privacy Policy explains how we collect, use, store and
+            protect your personal information when you visit our website, browse our products, place an order, contact
+            us or otherwise interact with our services.
+          </p>
+          <p>
+            By using <a href="{{ routes.root_url }}" class="elvare-legal-inline-link">www.elvareparis.com</a>, you acknowledge
+            that you have read and understood this Privacy Policy. If you do not agree with any part of this policy,
+            please discontinue use of our website.
+          </p>
+        </section>
+
+        <!-- Section 01 -->
+        <article class="elvare-legal-section" id="section-1">
+          <div class="elvare-legal-section__header">
+            <span class="elvare-legal-section__num">01</span>
+            <h2 class="elvare-legal-section__title">Information We Collect</h2>
+          </div>
+          <div class="elvare-legal-section__body">
+            <p>Depending on how you interact with Elvare Paris, we may collect information such as:</p>
+
+            <div class="elvare-legal-subsection">
+              <h3 class="elvare-legal-subsection__title">Personal Information</h3>
+              <p>When you create an account, place an order or contact us, we may collect:</p>
+              <ul class="elvare-legal-list elvare-legal-list--two-col">
+                <li>Full name</li>
+                <li>Email address</li>
+                <li>Mobile number</li>
+                <li>Billing address</li>
+                <li>Shipping address</li>
+                <li>Order and purchase details</li>
+                <li>Communication preferences</li>
+                <li>Information provided when contacting customer support</li>
+              </ul>
+            </div>
+
+            <div class="elvare-legal-subsection">
+              <h3 class="elvare-legal-subsection__title">Payment Information</h3>
+              <p>When you make a purchase, payment information may be processed through our authorised payment service providers.</p>
+              <div class="elvare-legal-callout">
+                <strong>Secure Payment Processing:</strong> Elvare Paris does not intend to store your complete
+                credit/debit card details or banking credentials on its own servers. Payment information may be handled
+                directly by the relevant payment gateway or financial service provider according to its own privacy and
+                security practices.
+              </div>
+            </div>
+
+            <div class="elvare-legal-subsection">
+              <h3 class="elvare-legal-subsection__title">Automatically Collected Information</h3>
+              <p>When you visit our website, certain technical information may be collected automatically, including:</p>
+              <ul class="elvare-legal-list elvare-legal-list--two-col">
+                <li>IP address</li>
+                <li>Browser type</li>
+                <li>Device type</li>
+                <li>Operating system</li>
+                <li>Pages visited</li>
+                <li>Time spent on pages</li>
+                <li>Referring and exit pages</li>
+                <li>Website interaction information</li>
+                <li>Date and time of visits</li>
+              </ul>
+              <p>This information helps us understand how visitors use our website and improve the shopping experience.</p>
+            </div>
+          </div>
+        </article>
+
+        <!-- Section 02 -->
+        <article class="elvare-legal-section" id="section-2">
+          <div class="elvare-legal-section__header">
+            <span class="elvare-legal-section__num">02</span>
+            <h2 class="elvare-legal-section__title">How We Use Your Information</h2>
+          </div>
+          <div class="elvare-legal-section__body">
+            <p>Elvare Paris may use your information to:</p>
+            <ul class="elvare-legal-list elvare-legal-list--two-col">
+              <li>Process and fulfil your orders</li>
+              <li>Confirm payments and transactions</li>
+              <li>Arrange shipping and delivery</li>
+              <li>Provide customer support</li>
+              <li>Respond to enquiries and requests</li>
+              <li>Manage customer accounts</li>
+              <li>Provide order updates and service notifications</li>
+              <li>Improve our website, products and customer experience</li>
+              <li>Understand website usage and customer preferences</li>
+              <li>Detect and prevent fraud, misuse or unauthorised activity</li>
+              <li>Maintain website security</li>
+              <li>Communicate information about products, launches and offers where permitted</li>
+              <li>Comply with applicable legal and regulatory requirements</li>
+            </ul>
+            <p>
+              We aim to collect and use personal information only for appropriate and relevant purposes. This aligns
+              with the data-protection principles recognised under India's DPDP framework.
+            </p>
+          </div>
+        </article>
+
+        <!-- Section 03 -->
+        <article class="elvare-legal-section" id="section-3">
+          <div class="elvare-legal-section__header">
+            <span class="elvare-legal-section__num">03</span>
+            <h2 class="elvare-legal-section__title">Marketing Communications</h2>
+          </div>
+          <div class="elvare-legal-section__body">
+            <p>If you choose to receive communications from Elvare Paris, we may send information about:</p>
+            <ul class="elvare-legal-list elvare-legal-list--two-col">
+              <li>New perfume launches</li>
+              <li>New collections</li>
+              <li>Special offers</li>
+              <li>Discounts and promotions</li>
+              <li>Gift sets</li>
+              <li>Fragrance recommendations</li>
+              <li>Brand updates</li>
+            </ul>
+            <p>
+              You can opt out of promotional communications at any time by using the unsubscribe option in the relevant
+              communication or contacting us directly.
+            </p>
+            <div class="elvare-legal-callout">
+              <strong>Please note:</strong> Even if you opt out of marketing communications, we may still contact you
+              regarding transactions, orders, payments, deliveries, returns, security or other service-related matters.
+            </div>
+          </div>
+        </article>
+
+        <!-- Section 04 -->
+        <article class="elvare-legal-section" id="section-4">
+          <div class="elvare-legal-section__header">
+            <span class="elvare-legal-section__num">04</span>
+            <h2 class="elvare-legal-section__title">Cookies and Similar Technologies</h2>
+          </div>
+          <div class="elvare-legal-section__body">
+            <p>
+              Elvare Paris may use cookies and similar technologies to improve website functionality and understand how
+              visitors interact with our website.
+            </p>
+            <p>Cookies may help us:</p>
+            <ul class="elvare-legal-list elvare-legal-list--two-col">
+              <li>Remember your preferences</li>
+              <li>Keep products in your shopping cart</li>
+              <li>Improve website navigation</li>
+              <li>Understand website traffic</li>
+              <li>Measure marketing performance</li>
+              <li>Provide a more relevant shopping experience</li>
+              <li>Maintain website security</li>
+            </ul>
+            <p>
+              You can manage or disable cookies through your browser settings. However, disabling certain cookies may
+              affect some website functionality.
+            </p>
+          </div>
+        </article>
+
+        <!-- Section 05 -->
+        <article class="elvare-legal-section" id="section-5">
+          <div class="elvare-legal-section__header">
+            <span class="elvare-legal-section__num">05</span>
+            <h2 class="elvare-legal-section__title">How We Share Your Information</h2>
+          </div>
+          <div class="elvare-legal-section__body">
+            <p>We do not sell your personal information to third parties.</p>
+            <p>
+              We may share relevant information with trusted service providers when necessary to operate our business
+              and provide services to you. These may include:
+            </p>
+            <ul class="elvare-legal-list elvare-legal-list--two-col">
+              <li>Payment processing providers</li>
+              <li>Shipping and logistics partners</li>
+              <li>Website and hosting providers</li>
+              <li>Customer support providers</li>
+              <li>Analytics and technology providers</li>
+              <li>Marketing and communication service providers</li>
+              <li>Fraud prevention and security providers</li>
+            </ul>
+            <p>Such information is shared only where reasonably necessary for the relevant business or service purpose.</p>
+            <p>
+              We may also disclose information when required to comply with applicable law, legal proceedings,
+              government requests or to protect the rights, property or security of Elvare Paris, our customers or
+              others.
+            </p>
+          </div>
+        </article>
+
+        <!-- Section 06 -->
+        <article class="elvare-legal-section" id="section-6">
+          <div class="elvare-legal-section__header">
+            <span class="elvare-legal-section__num">06</span>
+            <h2 class="elvare-legal-section__title">Payment Security</h2>
+          </div>
+          <div class="elvare-legal-section__body">
+            <p>
+              Payments made through our website may be processed through third-party payment gateways. Your payment
+              transaction may therefore be subject to the privacy policy, terms and security practices of the relevant
+              payment provider.
+            </p>
+            <div class="elvare-legal-callout elvare-legal-callout--dark">
+              <strong>CRITICAL SECURITY NOTICE</strong>
+              Elvare Paris does not request or ask customers to share their complete card PIN, CVV, OTP, banking
+              password or other confidential payment credentials through email, phone calls or social media. Never share
+              your OTP or banking password with anyone claiming to represent Elvare Paris.
+            </div>
+          </div>
+        </article>
+
+        <!-- Section 07 -->
+        <article class="elvare-legal-section" id="section-7">
+          <div class="elvare-legal-section__header">
+            <span class="elvare-legal-section__num">07</span>
+            <h2 class="elvare-legal-section__title">Order and Delivery Information</h2>
+          </div>
+          <div class="elvare-legal-section__body">
+            <p>
+              When you purchase a product from us, certain information is required to fulfil your order. This may
+              include your name, phone number, email address and shipping details.
+            </p>
+            <p>
+              We may share necessary delivery information with our logistics and courier partners so that your order can
+              be delivered to you and its status can be communicated.
+            </p>
+          </div>
+        </article>
+
+        <!-- Section 08 -->
+        <article class="elvare-legal-section" id="section-8">
+          <div class="elvare-legal-section__header">
+            <span class="elvare-legal-section__num">08</span>
+            <h2 class="elvare-legal-section__title">Data Security</h2>
+          </div>
+          <div class="elvare-legal-section__body">
+            <p>
+              Elvare Paris takes reasonable measures to protect personal information against unauthorised access,
+              misuse, alteration, disclosure or loss.
+            </p>
+            <p>
+              However, no method of transmission or electronic storage can be guaranteed to be completely secure. While
+              we work to protect your information, you should also take reasonable steps to protect your account
+              credentials and devices.
+            </p>
+          </div>
+        </article>
+
+        <!-- Section 09 -->
+        <article class="elvare-legal-section" id="section-9">
+          <div class="elvare-legal-section__header">
+            <span class="elvare-legal-section__num">09</span>
+            <h2 class="elvare-legal-section__title">Data Retention</h2>
+          </div>
+          <div class="elvare-legal-section__body">
+            <p>
+              We retain personal information only for as long as reasonably necessary for the purpose for which it was
+              collected, including order fulfilment, customer support, business records, dispute resolution, security
+              and compliance with applicable legal obligations.
+            </p>
+            <p>
+              When information is no longer required for a legitimate purpose or legal obligation, it may be deleted,
+              anonymised or otherwise handled in accordance with applicable requirements.
+            </p>
+          </div>
+        </article>
+
+        <!-- Section 10 -->
+        <article class="elvare-legal-section" id="section-10">
+          <div class="elvare-legal-section__header">
+            <span class="elvare-legal-section__num">10</span>
+            <h2 class="elvare-legal-section__title">Your Privacy Choices and Rights</h2>
+          </div>
+          <div class="elvare-legal-section__body">
+            <p>Depending on applicable law, you may have rights regarding your personal information, including rights to:</p>
+            <ul class="elvare-legal-list">
+              <li>Request access to certain personal information</li>
+              <li>Request correction of inaccurate information</li>
+              <li>Withdraw consent where processing is based on consent</li>
+              <li>Request deletion of information where applicable</li>
+              <li>Opt out of promotional communications</li>
+              <li>Raise a concern regarding how your personal information is handled</li>
+            </ul>
+            <p>Certain requests may be subject to legal, contractual or other applicable limitations.</p>
+            <p>
+              India's data-protection framework provides rights and obligations concerning the processing of digital
+              personal data, including mechanisms relating to consent and withdrawal of consent.
+            </p>
+          </div>
+        </article>
+
+        <!-- Section 11 -->
+        <article class="elvare-legal-section" id="section-11">
+          <div class="elvare-legal-section__header">
+            <span class="elvare-legal-section__num">11</span>
+            <h2 class="elvare-legal-section__title">Third-Party Websites and Services</h2>
+          </div>
+          <div class="elvare-legal-section__body">
+            <p>
+              Our website may contain links to third-party websites, payment services, social media platforms or other
+              external services.
+            </p>
+            <p>
+              If you access a third-party website or service, its own privacy policy and terms may apply. Elvare Paris
+              is not responsible for the privacy practices or content of websites that we do not operate.
+            </p>
+          </div>
+        </article>
+
+        <!-- Section 12 -->
+        <article class="elvare-legal-section" id="section-12">
+          <div class="elvare-legal-section__header">
+            <span class="elvare-legal-section__num">12</span>
+            <h2 class="elvare-legal-section__title">Children's Privacy</h2>
+          </div>
+          <div class="elvare-legal-section__body">
+            <p>
+              Our website is intended for general consumers and is not knowingly designed to collect personal
+              information from children.
+            </p>
+            <p>
+              If you believe that a child has provided personal information to us without appropriate consent, please
+              contact us so that we can review and take appropriate action.
+            </p>
+          </div>
+        </article>
+
+        <!-- Section 13 -->
+        <article class="elvare-legal-section" id="section-13">
+          <div class="elvare-legal-section__header">
+            <span class="elvare-legal-section__num">13</span>
+            <h2 class="elvare-legal-section__title">Changes to This Privacy Policy</h2>
+          </div>
+          <div class="elvare-legal-section__body">
+            <p>
+              We may update this Privacy Policy from time to time to reflect changes in our business, website,
+              technology, services or applicable laws.
+            </p>
+            <p>
+              When we make changes, we will update the "Last Updated" date at the beginning of this policy. We encourage
+              you to review this page periodically to stay informed about how Elvare Paris handles personal information.
+            </p>
+          </div>
+        </article>
+
+        <!-- Section 14 -->
+        <article class="elvare-legal-section" id="section-14">
+          <div class="elvare-legal-section__header">
+            <span class="elvare-legal-section__num">14</span>
+            <h2 class="elvare-legal-section__title">Contact Us</h2>
+          </div>
+          <div class="elvare-legal-section__body">
+            <p>
+              If you have questions about this Privacy Policy, your personal information or how we handle your data,
+              please contact us:
+            </p>
+            <div class="elvare-legal-contact-card">
+              <div>
+                <h3 class="elvare-legal-contact-card__title">Elvare Paris Concierge</h3>
+                <div class="elvare-legal-contact-card__meta">
+                  <span>Direct inquiries: <a href="mailto:support@elvareparis.com">support@elvareparis.com</a></span>
+                  <span>Official Website: <a href="{{ routes.root_url }}">www.elvareparis.com</a></span>
+                </div>
+              </div>
+              <a href="mailto:support@elvareparis.com" class="elvare-legal-contact-btn">
+                <span>Email Privacy Officer</span>
+                <span>→</span>
+              </a>
+            </div>
+          </div>
+        </article>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- MONOCHROME LUXURY MARQUEE (MATCHES SHOP PAGE WITHOUT NAVY ACCENT) -->
+  <section class="elvare-shop-marquee" aria-label="Elvare Paris Haute Parfumerie Highlights">
+    <div class="elvare-shop-marquee__track">
+      <div class="elvare-shop-marquee__group">
+        <span class="elvare-shop-marquee__item">HAUTE PARFUMERIE · PARIS</span>
+        <span class="elvare-shop-marquee__sep" aria-hidden="true">✦</span>
+        <span class="elvare-shop-marquee__item">256-BIT ENCRYPTED CHECKOUT</span>
+        <span class="elvare-shop-marquee__sep" aria-hidden="true">✦</span>
+        <span class="elvare-shop-marquee__item">INDIA DPDP ALIGNED PRIVACY</span>
+        <span class="elvare-shop-marquee__sep" aria-hidden="true">✦</span>
+        <span class="elvare-shop-marquee__item">100% AUTHENTIC FRENCH PERFUMERY</span>
+        <span class="elvare-shop-marquee__sep" aria-hidden="true">✦</span>
+        <span class="elvare-shop-marquee__item">FREE EXPRESS SHIPPING ₹1,500+</span>
+        <span class="elvare-shop-marquee__sep" aria-hidden="true">✦</span>
+        <span class="elvare-shop-marquee__item">DEDICATED CLIENT CONCIERGE</span>
+        <span class="elvare-shop-marquee__sep" aria-hidden="true">✦</span>
+      </div>
+      <div class="elvare-shop-marquee__group" aria-hidden="true">
+        <span class="elvare-shop-marquee__item">HAUTE PARFUMERIE · PARIS</span>
+        <span class="elvare-shop-marquee__sep">✦</span>
+        <span class="elvare-shop-marquee__item">256-BIT ENCRYPTED CHECKOUT</span>
+        <span class="elvare-shop-marquee__sep">✦</span>
+        <span class="elvare-shop-marquee__item">INDIA DPDP ALIGNED PRIVACY</span>
+        <span class="elvare-shop-marquee__sep">✦</span>
+        <span class="elvare-shop-marquee__item">100% AUTHENTIC FRENCH PERFUMERY</span>
+        <span class="elvare-shop-marquee__sep">✦</span>
+        <span class="elvare-shop-marquee__item">FREE EXPRESS SHIPPING ₹1,500+</span>
+        <span class="elvare-shop-marquee__sep">✦</span>
+        <span class="elvare-shop-marquee__item">DEDICATED CLIENT CONCIERGE</span>
+        <span class="elvare-shop-marquee__sep">✦</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- PERKS BAR (MATCHES SHOP PAGE) -->
+  <section class="elvare-collection-perks" aria-label="Customer assurances">
+    <div class="elvare-collection-perks__inner">
+      <div class="elvare-perk-item">
+        <div class="elvare-perk-item__icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none"
+            stroke="currentColor" stroke-width="1.8">
+            <polyline points="20 6 9 17 4 12"></polyline>
+          </svg></div>
+        <div class="elvare-perk-item__text">
+          <h4>Free 5ml Sample</h4>
+          <p>Included with every purchase</p>
+        </div>
+      </div>
+      <div class="elvare-perk-item">
+        <div class="elvare-perk-item__icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none"
+            stroke="currentColor" stroke-width="1.8">
+            <rect x="1" y="3" width="15" height="13"></rect>
+            <polygon points="16 8 20 8 23 11 23 16 16 16 16 8"></polygon>
+            <circle cx="5.5" cy="18.5" r="2.5"></circle>
+            <circle cx="18.5" cy="18.5" r="2.5"></circle>
+          </svg></div>
+        <div class="elvare-perk-item__text">
+          <h4>Express Delivery</h4>
+          <p>Dispatched within 24 hours</p>
+        </div>
+      </div>
+      <div class="elvare-perk-item">
+        <div class="elvare-perk-item__icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none"
+            stroke="currentColor" stroke-width="1.8">
+            <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+            <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+          </svg></div>
+        <div class="elvare-perk-item__text">
+          <h4>Secure Checkout</h4>
+          <p>256-Bit SSL with UPI &amp; Cards</p>
+        </div>
+      </div>
+      <div class="elvare-perk-item">
+        <div class="elvare-perk-item__icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none"
+            stroke="currentColor" stroke-width="1.8">
+            <polygon
+              points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2">
+            </polygon>
+          </svg></div>
+        <div class="elvare-perk-item__text">
+          <h4>100% Authentic</h4>
+          <p>Crafted &amp; tested in France</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  
+{% schema %}
+{"name":"Privacy policy","settings":[]}
+{% endschema %}

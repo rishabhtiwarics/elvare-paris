@@ -1,0 +1,29 @@
+﻿<header class="elvare-collection-hero"><div class="elvare-collection-hero__top"><p class="elvare-collection-hero__eyebrow"><span></span>LA BOUTIQUE · PARIS<span></span></p><h1 class="elvare-collection-hero__title">Search</h1></div></header>
+<div class="elvare-collection-main">
+  <form action="{{ routes.search_url }}" method="get" role="search" class="theme-search-form">
+    <input type="hidden" name="type" value="product">
+    <label class="visually-hidden" for="SearchQuery">Search products</label>
+    <input id="SearchQuery" type="search" name="q" value="{{ search.terms | escape }}" placeholder="Search our fragrances">
+    <button class="elvare-filter-btn" type="submit">Search</button>
+  </form>
+  {% if search.performed %}
+    <p class="elvare-product-count">{{ search.results_count }} results for “{{ search.terms | escape }}”</p>
+    <div class="elvare-collection-grid">
+      {% paginate search.results by section.settings.results_per_page %}
+        {% for result in search.results %}
+          {% if result.object_type == 'product' %}{% render 'product-card', product: result %}{% endif %}
+        {% else %}
+          <p>No products found.</p>
+        {% endfor %}
+      {% endpaginate %}
+    </div>
+  {% endif %}
+</div>
+{% schema %}
+{
+  "name": "Search results",
+  "settings": [
+    { "type": "range", "id": "results_per_page", "label": "Results per page", "min": 4, "max": 40, "step": 4, "default": 20 }
+  ]
+}
+{% endschema %}

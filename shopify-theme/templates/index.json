@@ -1,0 +1,11 @@
+{
+  "sections": {
+    "main": {
+      "type": "main-home",
+      "settings": {
+        "featured_collection": "all"
+      }
+    }
+  },
+  "order": ["main"]
+}

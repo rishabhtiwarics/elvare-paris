@@ -1,6 +1,6 @@
 # Elvare Paris — Haute Parfumerie Official Storefront
 
-Static luxury storefront for **Elvare Paris** (`index.html`, `shop.html`, `about.html`, `contact.html`, `cart.html`, `product-details.html`, `404.html`).
+Static luxury storefront for **Elvare Paris**. The original pages remain at the repository root; the Shopify Online Store 2.0 theme is maintained separately in [`shopify-theme/`](./shopify-theme/).
 
 ## Production Build & Local Preview
 
@@ -22,3 +22,7 @@ npm run verify
 - **Netlify**: Auto-configured via `netlify.toml` (`npm run build` -> `dist/`).
 - **Vercel**: Auto-configured via `vercel.json` (`npm run build` -> `dist/`).
 - **cPanel / Hostinger / S3 / Static Hosting**: Run `npm run build` and upload the contents of the `dist/` folder directly to `public_html`.
+
+## Shopify Online Store 2.0 Theme
+
+The Shopify theme source, migration checklist, and store setup requirements are in [`shopify-theme/README.md`](./shopify-theme/README.md) and [`SHOPIFY_MIGRATION_CHECKLIST.md`](./SHOPIFY_MIGRATION_CHECKLIST.md). The existing static build/deploy workflow is unchanged.

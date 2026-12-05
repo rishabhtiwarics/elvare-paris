@@ -1,0 +1,18 @@
+{
+  "accessibility": {
+    "skip_to_text": "Skip to content",
+    "close": "Close"
+  },
+  "products": {
+    "product": {
+      "add_to_cart": "Add to bag",
+      "sold_out": "Sold out",
+      "quantity": "Quantity"
+    }
+  },
+  "cart": {
+    "title": "Shopping bag",
+    "empty": "Your shopping bag is empty",
+    "checkout": "Proceed to checkout"
+  }
+}

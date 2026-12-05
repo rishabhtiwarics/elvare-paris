@@ -1,0 +1,21 @@
+﻿<header class="elvare-collection-hero">
+  <nav class="elvare-breadcrumbs" aria-label="Breadcrumb"><a href="{{ routes.root_url }}">Home</a><span class="sep">/</span><span class="current">{{ page.title | escape }}</span></nav>
+  <div class="elvare-collection-hero__top">
+    {% if section.settings.eyebrow != blank %}<p class="elvare-collection-hero__eyebrow"><span></span>{{ section.settings.eyebrow | escape }}<span></span></p>{% endif %}
+    <h1 class="elvare-collection-hero__title">{{ page.title | escape }}</h1>
+    {% if section.settings.intro != blank %}<p class="elvare-collection-hero__desc">{{ section.settings.intro | escape }}</p>{% endif %}
+  </div>
+</header>
+<div class="elvare-legal-main rte">
+  <div class="elvare-legal-grid"><article class="elvare-legal-content">{{ page.content }}</article></div>
+</div>
+{% schema %}
+{
+  "name": "Page content",
+  "settings": [
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow" },
+    { "type": "textarea", "id": "intro", "label": "Introductory text" }
+  ],
+  "presets": [{ "name": "Page content" }]
+}
+{% endschema %}

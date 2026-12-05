@@ -1,0 +1,40 @@
+{% assign card_variant = product.selected_or_first_available_variant %}
+{% assign card_badge = product.metafields.custom.badge.value | default: product.tags.first %}
+<article class="elvare-prod-card" data-product-id="{{ product.id }}">
+  {% if card_badge != blank %}<span class="elvare-prod-card__badge">{{ card_badge | escape }}</span>{% endif %}
+  <a href="{{ product.url }}" class="elvare-prod-card__media" aria-label="View {{ product.title | escape }}">
+    {% if product.featured_image %}
+      <img src="{{ product.featured_image | image_url: width: 900 }}" alt="{{ product.featured_image.alt | default: product.title | escape }}" width="500" height="500" class="elvare-prod-card__img elvare-prod-card__img--primary" loading="lazy">
+    {% endif %}
+    {% if product.images.size > 1 %}
+      <img src="{{ product.images[1] | image_url: width: 900 }}" alt="{{ product.images[1].alt | default: product.title | escape }}" width="500" height="500" class="elvare-prod-card__img elvare-prod-card__img--hover" loading="lazy">
+    {% elsif product.featured_image %}
+      <img src="{{ product.featured_image | image_url: width: 900 }}" alt="{{ product.featured_image.alt | default: product.title | escape }}" width="500" height="500" class="elvare-prod-card__img elvare-prod-card__img--hover" loading="lazy">
+    {% endif %}
+  </a>
+  <div class="elvare-prod-card__content">
+    {% if product.metafields.custom.product_subtitle != blank %}
+      <span class="elvare-prod-card__meta">{{ product.metafields.custom.product_subtitle | metafield_tag }}</span>
+    {% elsif product.type != blank %}
+      <span class="elvare-prod-card__meta">{{ product.type | escape }}</span>
+    {% endif %}
+    <h2 class="elvare-prod-card__title"><a href="{{ product.url }}" class="elvare-prod-card__title-link">{{ product.title | escape }}</a></h2>
+    <div class="elvare-prod-card__bottom">
+      <div class="elvare-prod-card__price-wrap">
+        <span class="elvare-prod-card__price">{{ card_variant.price | money }}</span>
+        {% if card_variant.compare_at_price > card_variant.price %}<span class="elvare-prod-card__price-compare">{{ card_variant.compare_at_price | money }}</span>{% endif %}
+      </div>
+      {% unless product.has_only_default_variant %}<span class="elvare-prod-card__vol">{{ card_variant.title | escape }}</span>{% endunless %}
+    </div>
+    {% if product.available %}
+      <form method="post" action="{{ routes.cart_add_url }}" class="theme-product-form" data-cart-add>
+        <input type="hidden" name="id" value="{{ card_variant.id }}">
+        <input type="hidden" name="quantity" value="1">
+        <button type="submit" class="elvare-prod-card__btn"><span>ADD TO BAG</span><span>+</span></button>
+        <p class="theme-form-status" role="status" aria-live="polite"></p>
+      </form>
+    {% else %}
+      <button type="button" class="elvare-prod-card__btn" disabled><span>SOLD OUT</span></button>
+    {% endif %}
+  </div>
+</article>

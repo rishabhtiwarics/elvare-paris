@@ -1,0 +1,96 @@
+﻿<header class="elvare-collection-hero">
+  <nav class="elvare-breadcrumbs" aria-label="Breadcrumb"><a href="{{ routes.root_url }}">Home</a><span class="sep">/</span><a href="{{ routes.all_products_collection_url }}">Shop</a><span class="sep">/</span><span class="current">Shopping Bag</span></nav>
+  <div class="elvare-collection-hero__top">
+    <p class="elvare-collection-hero__eyebrow"><span></span>LA BOUTIQUE · PARIS<span></span></p>
+    <h1 class="elvare-collection-hero__title">Your Shopping Bag</h1>
+    <p class="elvare-collection-hero__desc">{{ cart.item_count }} {% if cart.item_count == 1 %}Creation{% else %}Creations{% endif %} in Your Bag</p>
+  </div>
+</header>
+
+<div class="elvare-cart-page-main">
+  {% assign free_shipping_threshold = settings.free_shipping_threshold | times: 100 %}
+  {% assign shipping_progress = cart.total_price | times: 100 | divided_by: free_shipping_threshold %}
+  <div class="elvare-cart-page-perk">
+    <div class="elvare-cart-page-perk__text">
+      <span>{% if cart.total_price >= free_shipping_threshold %}✦ COMPLIMENTARY EXPRESS SHIPPING UNLOCKED{% else %}✦ ADD {{ free_shipping_threshold | minus: cart.total_price | money }} MORE FOR COMPLIMENTARY EXPRESS SHIPPING{% endif %}</span>
+      <span>{{ shipping_progress | at_most: 100 }}%</span>
+    </div>
+    <div class="elvare-cart-page-perk__bar"><div class="elvare-cart-page-perk__fill" style="width: {{ shipping_progress | at_most: 100 }}%;"></div></div>
+  </div>
+
+  {% if cart.item_count > 0 %}
+    <form action="{{ routes.cart_url }}" method="post" class="elvare-cart-page-layout">
+      <div>
+        <div class="elvare-cart-table-head"><span>Creation</span><span>Quantity</span><span>Total</span><span>Remove</span></div>
+        <div id="cartPageItems">
+          {% for item in cart.items %}
+            <div class="elvare-cart-page-row">
+              <div class="elvare-cart-page-product">
+                <a href="{{ item.url }}" class="elvare-cart-page-thumb" aria-label="View {{ item.product.title | escape }}">
+                  {% if item.image %}<img src="{{ item.image | image_url: width: 240 }}" alt="{{ item.image.alt | default: item.product.title | escape }}" width="96" height="96" loading="lazy">{% endif %}
+                </a>
+                <div class="elvare-cart-page-info">
+                  <h2><a href="{{ item.url }}">{{ item.product.title | escape }}</a></h2>
+                  {% unless item.product.has_only_default_variant %}<div class="elvare-cart-page-variant">{{ item.variant.title | escape }}</div>{% endunless %}
+                  <div class="elvare-cart-page-unit">{{ item.final_price | money }} each</div>
+                </div>
+              </div>
+              <div class="elvare-cart-page-qty"><label class="visually-hidden" for="updates_{{ forloop.index }}">Quantity</label><input id="updates_{{ forloop.index }}" class="elvare-cart-qty-val" type="number" name="updates[]" value="{{ item.quantity }}" min="0"></div>
+              <div class="elvare-cart-page-lineprice">{{ item.final_line_price | money }}</div>
+              <button type="submit" class="elvare-cart-page-remove" name="updates[]" value="0" aria-label="Remove {{ item.product.title | escape }}">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+              </button>
+            </div>
+          {% endfor %}
+        </div>
+        <div class="elvare-cart-drawer__bonus" style="margin-top:20px; border:1px solid #eef2f6;"><span aria-hidden="true">✓</span><span><strong>Complimentary 5ml Discovery Sample</strong> &amp; rigid Parisian gift box included with your order.</span></div>
+        <div class="elvare-cart-note-box"><label for="CartGiftNote">Complimentary Gift Card Note (Optional)</label><textarea id="CartGiftNote" name="attributes[Gift note]" placeholder="Write a personal message to be hand-printed on an Elvare Paris card...">{{ cart.attributes['Gift note'] | escape }}</textarea></div>
+        <div class="elvare-cart-continue-row">
+          <a href="{{ routes.all_products_collection_url }}" class="elvare-cart-continue-link">← Continue Shopping</a>
+          <button type="submit" name="update" class="elvare-filter-btn">Update Cart</button>
+        </div>
+      </div>
+      <aside class="elvare-cart-summary" aria-label="Order Summary">
+        <h2 class="elvare-cart-summary__title">Order Summary</h2>
+        <div class="elvare-promo-form" data-discount-form>
+          <label class="visually-hidden" for="CartDiscountCode">Promo code</label>
+          <input type="text" class="elvare-promo-input" id="CartDiscountCode" placeholder="PROMO CODE" autocomplete="off">
+          <button type="button" class="elvare-promo-btn" data-apply-discount>Apply</button>
+        </div>
+        <p class="elvare-promo-msg" data-discount-status role="status">Discounts are verified and applied by Shopify at checkout.</p>
+        <div class="elvare-summary-lines">
+          <div class="elvare-summary-row"><span>Subtotal</span><strong>{{ cart.total_price | money }}</strong></div>
+          {% if cart.total_discount > 0 %}<div class="elvare-summary-row elvare-summary-row--discount"><span>Discount</span><strong>− {{ cart.total_discount | money }}</strong></div>{% endif %}
+          <div class="elvare-summary-row"><span>Shipping</span><strong>{% if cart.total_price >= free_shipping_threshold %}COMPLIMENTARY{% else %}Calculated at checkout{% endif %}</strong></div>
+          <div class="elvare-summary-row"><span>5ml Discovery Sample</span><strong>INCLUDED</strong></div>
+          <div class="elvare-summary-row elvare-summary-row--total"><span>Estimated Total</span><strong>{{ cart.total_price | money }}</strong></div>
+        </div>
+        <button type="submit" name="checkout" class="elvare-cart-drawer__checkout-btn"><span>PROCEED TO CHECKOUT</span><span class="elvare-cart-checkout-arrow">→</span></button>
+        <p class="elvare-cart-drawer__security">🔒 Secure Shopify checkout · {{ shop.name | escape }}</p>
+      </aside>
+    </form>
+  {% else %}
+    <div class="elvare-cart-page-empty">
+      <div class="elvare-cart-empty__icon" aria-hidden="true">✦</div>
+      <h2 class="elvare-cart-empty__title">YOUR SHOPPING BAG IS EMPTY</h2>
+      <p class="elvare-cart-empty__desc">Discover our signature French fragrances and experience Haute Parfumerie handcrafted in Grasse.</p>
+      <a href="{{ routes.all_products_collection_url }}" class="elvare-cart-empty__btn">EXPLORE SHOP →</a>
+    </div>
+  {% endif %}
+</div>
+{% if section.settings.recommendations != blank and cart.item_count > 0 %}
+  <section class="elvare-related-section">
+    <div class="elvare-related-inner">
+      <div class="elvare-related-header"><p class="elvare-collection-hero__eyebrow"><span></span>PAIR WITH YOUR SELECTION<span></span></p><h2 class="elvare-collection__title">YOU MAY ALSO LIKE</h2></div>
+      <div class="elvare-collection-grid">{% for product in section.settings.recommendations.products limit: 4 %}{% render 'product-card', product: product %}{% endfor %}</div>
+    </div>
+  </section>
+{% endif %}
+{% schema %}
+{
+  "name": "Shopping cart",
+  "settings": [
+    { "type": "collection", "id": "recommendations", "label": "Recommended products" }
+  ]
+}
+{% endschema %}

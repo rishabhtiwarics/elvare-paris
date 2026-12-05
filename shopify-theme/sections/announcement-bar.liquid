@@ -1,0 +1,49 @@
+﻿<div class="announcement-bar-section">
+  <div class="announcement-bar color-scheme-4 gradient focus-inset" role="region" aria-label="Announcement">
+    <div class="announcement-bar__marquee">
+      <div class="announcement-bar__track">
+        {% for pass in (1..2) %}
+          <div class="announcement-bar__group"{% if pass == 2 %} aria-hidden="true"{% endif %}>
+            {% for block in section.blocks %}
+              <span class="announcement-bar__message">{{ block.settings.message | escape }}</span>
+              <span class="announcement-bar__sep" aria-hidden="true">✦</span>
+            {% endfor %}
+          </div>
+        {% endfor %}
+      </div>
+    </div>
+  </div>
+</div>
+{% schema %}
+{
+  "name": "Announcement bar",
+  "max_blocks": 8,
+  "blocks": [
+    {
+      "type": "message",
+      "name": "Announcement",
+      "settings": [
+        {
+          "type": "text",
+          "id": "message",
+          "label": "Message",
+          "default": "COMPLIMENTARY EXPRESS SHIPPING ABOVE ₹1,500"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Announcement bar",
+      "blocks": [
+        { "type": "message", "settings": { "message": "BEST OFFERS APPLIED AT CHECKOUT" } },
+        { "type": "message", "settings": { "message": "COMPLIMENTARY EXPRESS SHIPPING ABOVE ₹1,500" } },
+        { "type": "message", "settings": { "message": "FREE 5ML DISCOVERY VIAL WITH EVERY ORDER" } },
+        { "type": "message", "settings": { "message": "HANDCRAFTED FRENCH PARFUMERIE · GRASSE ESSENCES" } },
+        { "type": "message", "settings": { "message": "90-DAY COLD MACERATION · 12+ HR SILLAGE" } },
+        { "type": "message", "settings": { "message": "USE CODE PARIS20 FOR 20% OFF" } }
+      ]
+    }
+  ]
+}
+{% endschema %}

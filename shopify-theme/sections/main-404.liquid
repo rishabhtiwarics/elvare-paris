@@ -1,0 +1,14 @@
+﻿<div class="elvare-404">
+  <a href="{{ routes.root_url }}" aria-label="{{ shop.name | escape }} Home"><img src="{{ 'elvare_logo.webp' | asset_url }}" alt="{{ shop.name | escape }}" class="elvare-404__logo" width="140" height="52"></a>
+  <p class="elvare-404__code">ERROR 404 · LA MAISON ELVARE</p>
+  <h1 class="elvare-404__title">Page Not Found</h1>
+  <p class="elvare-404__desc">The fragrance or page you are looking for has moved or no longer exists. Explore our Haute Parfumerie collection below.</p>
+  <div class="elvare-404__actions"><a href="{{ routes.root_url }}" class="elvare-404__btn">Return Home</a><a href="{{ routes.all_products_collection_url }}" class="elvare-404__btn elvare-404__btn--ghost">Explore Shop</a></div>
+</div>
+{% schema %}
+{
+  "name": "404 page",
+  "settings": [],
+  "presets": [{ "name": "404 page" }]
+}
+{% endschema %}

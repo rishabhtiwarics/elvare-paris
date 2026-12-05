@@ -1,0 +1,107 @@
+﻿<div class="shopify-section section-header shopify-section-header-sticky">
+  <sticky-header data-sticky-type="always" class="header-wrapper color-scheme-1 header-wrapper--border-bottom">
+    <header class="site-header">
+      <div class="site-header__left">
+        <button class="header__menu-btn" aria-label="Open Navigation Menu" aria-controls="elvareNavDrawer" aria-expanded="false" type="button">
+          <svg xmlns="http://www.w3.org/2000/svg" fill="none" class="icon icon-hamburger" viewBox="0 0 18 16" width="18" height="16">
+            <path fill="#ffffff" d="M1 .5a.5.5 0 1 0 0 1h15.71a.5.5 0 0 0 0-1zM.5 8a.5.5 0 0 1 .5-.5h15.71a.5.5 0 0 1 0 1H1A.5.5 0 0 1 .5 8m0 7a.5.5 0 0 1 .5-.5h15.71a.5.5 0 0 1 0 1H1a.5.5 0 0 1-.5-.5"/>
+          </svg>
+        </button>
+      </div>
+      <div class="site-header__center">
+        <a href="{{ routes.root_url }}" class="site-header__logo-link" aria-label="{{ shop.name | escape }} Home">
+          {% if section.settings.logo != blank %}
+            {{ section.settings.logo | image_url: width: 360 | image_tag: class: 'site-header__logo-img', alt: shop.name, widths: '140, 280, 360' }}
+          {% else %}
+            <img src="{{ 'elvare_logo.webp' | asset_url }}" alt="{{ shop.name | escape }}" class="site-header__logo-img" width="140" height="52">
+          {% endif %}
+        </a>
+      </div>
+      <div class="site-header__right">
+        <a class="button_header_nav" href="{{ section.settings.collection_url | default: routes.all_products_collection_url }}" id="headerSoulCollectionBtn">
+          {{ section.settings.collection_label | escape }}
+        </a>
+        <a href="{{ routes.account_url }}" class="header__account-link" aria-label="Customer account">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+            <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle>
+          </svg>
+        </a>
+        <a href="{{ routes.cart_url }}" class="header__cart-link" id="headerCartBtn" aria-label="Cart ({{ cart.item_count }})" aria-controls="elvareCartDrawer" aria-expanded="false">
+          <svg class="header-icon" xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 22.172 20.878" aria-hidden="true">
+            <path d="M1 1h2l2.4 12.2a2 2 0 0 0 2 1.6h9.8a2 2 0 0 0 1.9-1.5L21 6H5" fill="none" stroke="currentColor" stroke-width="1.5"/>
+            <circle cx="9" cy="19" r="1.4" fill="currentColor"/><circle cx="18" cy="19" r="1.4" fill="currentColor"/>
+          </svg>
+          <span class="header__cart-count" id="headerCartCount" data-cart-count{% if cart.item_count == 0 %} hidden{% endif %}>{{ cart.item_count }}</span>
+        </a>
+      </div>
+    </header>
+  </sticky-header>
+
+  <div id="elvareNavDrawer" class="elvare-nav-drawer" aria-hidden="true" role="dialog" aria-modal="true" aria-label="Main Navigation">
+    <div class="elvare-nav-drawer__backdrop" id="elvareNavBackdrop"></div>
+    <div class="elvare-nav-drawer__container">
+      <div class="elvare-nav-drawer__header">
+        <a href="{{ routes.root_url }}" class="elvare-nav-drawer__logo-link" aria-label="{{ shop.name | escape }} Home">
+          <img src="{{ 'elvare_logo_black.webp' | asset_url }}" alt="{{ shop.name | escape }}" class="elvare-nav-drawer__logo-img" width="115" height="42">
+        </a>
+        <button type="button" class="elvare-nav-drawer__close-btn" id="elvareNavCloseBtn" aria-label="Close navigation menu">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+        </button>
+      </div>
+      <div class="elvare-nav-drawer__body">
+        <p class="elvare-nav-drawer__eyebrow">HAUTE PARFUMERIE · PARIS</p>
+        <nav class="elvare-nav-drawer__nav" aria-label="Main Menu">
+          <ul class="elvare-nav-drawer__list">
+            {% for link in section.settings.menu.links %}
+              <li class="elvare-nav-drawer__item">
+                <a href="{{ link.url }}" class="elvare-nav-drawer__link{% if link.active %} is-current-page{% endif %}">
+                  <div class="elvare-nav-drawer__link-left">
+                    <span class="elvare-nav-drawer__link-num">{{ forloop.index | prepend: '0' | slice: -2, 2 }}</span>
+                    <span class="elvare-nav-drawer__link-text">{{ link.title | escape }}</span>
+                    {% if link.links != blank %}<span class="elvare-nav-drawer__link-badge">+</span>{% endif %}
+                  </div>
+                  <span class="elvare-nav-drawer__link-arrow" aria-hidden="true">→</span>
+                </a>
+                {% if link.links != blank %}
+                  <div class="elvare-nav-drawer__sublist">
+                    {% for childlink in link.links %}
+                      <a href="{{ childlink.url }}" class="elvare-nav-drawer__sublink">{{ childlink.title | escape }}</a>{% unless forloop.last %}<span class="elvare-nav-drawer__subdot">·</span>{% endunless %}
+                    {% endfor %}
+                  </div>
+                {% endif %}
+              </li>
+            {% endfor %}
+            <li class="elvare-nav-drawer__item">
+              <a href="{{ routes.account_url }}" class="elvare-nav-drawer__link">
+                <div class="elvare-nav-drawer__link-left"><span class="elvare-nav-drawer__link-num">AC</span><span class="elvare-nav-drawer__link-text">My Account</span></div>
+                <span class="elvare-nav-drawer__link-arrow" aria-hidden="true">→</span>
+              </a>
+            </li>
+            <li class="elvare-nav-drawer__item">
+              <a href="{{ routes.cart_url }}" class="elvare-nav-drawer__link">
+                <div class="elvare-nav-drawer__link-left"><span class="elvare-nav-drawer__link-num">00</span><span class="elvare-nav-drawer__link-text">Shopping Cart</span><span class="elvare-nav-drawer__link-badge" data-cart-count>{{ cart.item_count }}</span></div>
+                <span class="elvare-nav-drawer__link-arrow" aria-hidden="true">→</span>
+              </a>
+            </li>
+          </ul>
+        </nav>
+        <div class="elvare-nav-drawer__utility">
+          <a href="{{ routes.search_url }}" class="elvare-nav-drawer__utility-btn">Search</a>
+          <a href="{{ routes.account_url }}" class="elvare-nav-drawer__utility-btn account_login">Account</a>
+        </div>
+        <p class="elvare-nav-drawer__copyright">© {{ 'now' | date: '%Y' }} {{ shop.name | escape }}.</p>
+      </div>
+    </div>
+  </div>
+</div>
+{% schema %}
+{
+  "name": "Header",
+  "settings": [
+    { "type": "image_picker", "id": "logo", "label": "Logo" },
+    { "type": "link_list", "id": "menu", "label": "Navigation menu", "default": "main-menu" },
+    { "type": "text", "id": "collection_label", "label": "Collection button label", "default": "Soul Collection" },
+    { "type": "url", "id": "collection_url", "label": "Collection button link" }
+  ]
+}
+{% endschema %}

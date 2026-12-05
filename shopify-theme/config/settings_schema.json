@@ -1,0 +1,23 @@
+[
+  {
+    "name": "theme_info",
+    "theme_name": "Elvare Paris",
+    "theme_version": "1.0.0",
+    "theme_author": "Elvare Paris",
+    "theme_documentation_url": "https://help.shopify.com/",
+    "theme_support_url": "https://help.shopify.com/"
+  },
+  {
+    "name": "Brand",
+    "settings": [
+      { "type": "image_picker", "id": "logo", "label": "Logo" },
+      { "type": "color", "id": "accent_color", "label": "Accent color", "default": "#d9b868" }
+    ]
+  },
+  {
+    "name": "Storefront",
+    "settings": [
+      { "type": "range", "id": "free_shipping_threshold", "label": "Free shipping threshold", "min": 100, "max": 10000, "step": 100, "unit": "₹", "default": 1500 }
+    ]
+  }
+]

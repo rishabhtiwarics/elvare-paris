@@ -1,0 +1,92 @@
+﻿{% assign current_variant = product.selected_or_first_available_variant %}
+<div class="elvare-pdp-breadcrumbs-bar">
+  <nav class="elvare-breadcrumbs" aria-label="Breadcrumb"><a href="{{ routes.root_url }}">Home</a><span class="sep">/</span><a href="{{ routes.all_products_collection_url }}">Shop</a><span class="sep">/</span><span class="current">{{ product.title | escape }}</span></nav>
+</div>
+<div class="elvare-pdp-section" id="elvarePdpRoot">
+  <div class="elvare-pdp-grid">
+    <div class="elvare-pdp-gallery">
+      <div class="elvare-pdp-main-stage">
+        {% if product.metafields.custom.badge != blank %}<span class="elvare-pdp-badge">{{ product.metafields.custom.badge.value | escape }}</span>{% endif %}
+        {% if product.featured_image %}<img src="{{ product.featured_image | image_url: width: 1400 }}" alt="{{ product.featured_image.alt | default: product.title | escape }}" class="elvare-pdp-main-img" id="pdpMainImg" width="700" height="700">{% endif %}
+      </div>
+      {% if product.images.size > 1 %}
+        <div class="elvare-pdp-thumbs" id="pdpThumbs">
+          {% for image in product.images %}
+            <button type="button" class="elvare-pdp-thumb{% if forloop.first %} is-active{% endif %}" data-gallery-image="{{ image | image_url: width: 1400 }}" aria-label="View image {{ forloop.index }}">
+              <img src="{{ image | image_url: width: 180 }}" alt="{{ image.alt | default: product.title | escape }}" width="90" height="90" loading="lazy">
+            </button>
+          {% endfor %}
+        </div>
+      {% endif %}
+    </div>
+    <div class="elvare-pdp-info">
+      <div class="elvare-pdp-eyebrow"><span>{{ product.metafields.custom.product_subtitle | default: product.type | escape }}</span><span class="elvare-pdp-eyebrow-line"></span></div>
+      <h1 class="elvare-pdp-title">{{ product.title | escape }}</h1>
+      <div class="elvare-pdp-price-row">
+        <span class="elvare-pdp-price" data-product-price>{{ current_variant.price | money }}</span>
+        <span class="elvare-pdp-compare" data-product-compare{% unless current_variant.compare_at_price > current_variant.price %} hidden{% endunless %}>{{ current_variant.compare_at_price | money }}</span>
+        <span class="elvare-pdp-save-pill"{% unless current_variant.compare_at_price > current_variant.price %} hidden{% endunless %}>SALE</span>
+      </div>
+      <p class="elvare-pdp-tax">Taxes and shipping calculated at checkout.</p>
+      <div class="elvare-pdp-desc">{{ product.description }}</div>
+      {% form 'product', product, class: 'theme-product-form elvare-product-form' %}
+        {% if product.has_only_default_variant %}
+          <input type="hidden" name="id" value="{{ current_variant.id }}">
+        {% else %}
+          <div class="elvare-pdp-option-block">
+            <label class="elvare-pdp-option-label" for="ProductVariant-{{ section.id }}">SELECT FLACON VOLUME</label>
+            <select id="ProductVariant-{{ section.id }}" name="id" class="elvare-pdp-sizes" data-variant-select>
+              {% for variant in product.variants %}
+                <option value="{{ variant.id }}" data-price="{{ variant.price }}" data-price-formatted="{{ variant.price | money | escape }}" data-compare="{{ variant.compare_at_price | default: 0 }}" data-compare-formatted="{{ variant.compare_at_price | money | escape }}" data-available="{{ variant.available }}"{% if variant == current_variant %} selected{% endif %}{% unless variant.available %} disabled{% endunless %}>
+                  {{ variant.title | escape }} — {{ variant.price | money }}{% unless variant.available %} — Sold out{% endunless %}
+                </option>
+              {% endfor %}
+            </select>
+          </div>
+        {% endif %}
+        <div class="elvare-pdp-purchase-row">
+          <label class="visually-hidden" for="ProductQuantity-{{ section.id }}">Quantity</label>
+          <input id="ProductQuantity-{{ section.id }}" class="elvare-pdp-qty-val" type="number" name="quantity" min="1" value="1">
+          <button type="submit" class="elvare-pdp-add-btn"{% unless current_variant.available %} disabled{% endunless %}><span>{% if current_variant.available %}ADD TO BAG{% else %}SOLD OUT{% endif %}</span><span>→</span></button>
+        </div>
+        <button type="submit" name="checkout" class="elvare-pdp-buy-btn"{% unless current_variant.available %} disabled{% endunless %}>BUY NOW · GO TO CART</button>
+        <p class="elvare-pdp-feedback theme-form-status" role="status" aria-live="polite"></p>
+      {% endform %}
+      <div class="elvare-pdp-assurances" aria-label="Elvare Paris Boutique Assurances">
+        <div class="elvare-pdp-assurance"><span class="elvare-pdp-assurance__label">Secure<br>Payments</span></div>
+        <div class="elvare-pdp-assurance"><span class="elvare-pdp-assurance__label">Free Express<br>Shipping</span></div>
+        <div class="elvare-pdp-assurance"><span class="elvare-pdp-assurance__label">Free 5ml<br>Trial Vial</span></div>
+        <div class="elvare-pdp-assurance"><span class="elvare-pdp-assurance__label">100% French<br>Authentic</span></div>
+      </div>
+    </div>
+  </div>
+  {% if product.metafields.custom.notes_top != blank or product.metafields.custom.notes_heart != blank or product.metafields.custom.notes_base != blank %}
+    <div class="elvare-pdp-full-details">
+      <div class="elvare-pdp-notes-box">
+        <div class="elvare-pdp-notes-header"><h2 class="elvare-pdp-notes-heading">✦ OLFACTORY ARCHITECTURE</h2><span class="elvare-pdp-notes-origin">GRASSE · 90-DAY MACERATION</span></div>
+        <div class="elvare-pdp-pyramid">
+          {% assign note_labels = 'top,heart,base' | split: ',' %}
+          {% assign note_names = 'TOP NOTES,HEART NOTES,BASE NOTES' | split: ',' %}
+          {% for note in note_labels %}
+            {% assign note_key = 'notes_' | append: note %}
+            {% assign note_value = product.metafields.custom[note_key] %}
+            {% if note_value != blank %}<div class="elvare-pdp-note-tier elvare-pdp-note-tier--{{ note }}"><div class="elvare-pdp-note-tier__label-group"><span class="elvare-pdp-note-tier__label">{{ note_names[forloop.index0] }}</span></div><p class="elvare-pdp-note-tier__val">{{ note_value | metafield_tag }}</p></div>{% endif %}
+          {% endfor %}
+        </div>
+      </div>
+    </div>
+  {% endif %}
+  {% if section.settings.show_related and recommendations.performed and recommendations.products_count > 0 %}
+    <section class="elvare-related-section"><div class="elvare-related-inner"><div class="elvare-related-header"><p class="elvare-collection-hero__eyebrow"><span></span>CURATED FOR YOU<span></span></p><h2 class="elvare-collection__title">COMPLETE YOUR WARDROBE</h2></div><div class="elvare-collection-grid">{% for related_product in recommendations.products limit: 4 %}{% render 'product-card', product: related_product %}{% endfor %}</div></div></section>
+  {% endif %}
+</div>
+<script type="application/json" id="ProductData-{{ section.id }}">{{ product | json }}</script>
+<script type="application/ld+json">{{ product | structured_data }}</script>
+{% schema %}
+{
+  "name": "Product details",
+  "settings": [
+    { "type": "checkbox", "id": "show_related", "label": "Show recommendations", "default": true }
+  ]
+}
+{% endschema %}

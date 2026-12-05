@@ -1,0 +1,619 @@
+﻿{% assign wild_soul_product = all_products['wild-soul'] %}
+{% assign scarlet_secret_product = all_products['scarlet-secret'] %}
+<!-- ======================================================================
+       1:1 EXACT HERO SECTION
+       ====================================================================== -->
+  
+    <div id="shopify-section-template--29202738839831__home_hero_banner_3mdwGb" class="shopify-section sarkar-section">
+      <section 
+        class="sk sk-hero" 
+        id="sk-hero-template--29202738839831__home_hero_banner_3mdwGb" 
+        style="--h-m:700px;--h-d:800px;--shade:0.0;--ey:#ffffff;--cta-bg:#ffffff;--cta-fg:#000000;--note:#c7c7c7" 
+        data-autoplay="true" 
+        data-interval="5"
+      >
+        <!-- Slide 1: ELVARE PARIS - WILD SOUL -->
+        <div class="sk-hero__slide is-active">
+          <picture>
+            <source media="(max-width:749px)" srcset="{{ 'elvare_hero_mobile.webp' | asset_url }}">
+            <img 
+              class="sk-hero__img" 
+              src="{{ 'elvare_hero.webp' | asset_url }}" 
+              srcset="{{ 'elvare_hero.webp' | asset_url }}" 
+              alt="ELVARE PARIS - Wild Soul" 
+              style="object-position:center center" 
+              fetchpriority="high" 
+              width="1024" 
+              height="576"
+            >
+          </picture>
+          <div class="sk-hero__copy">
+            <div class="sk-eyebrow sk-hero__eyebrow">
+              <i></i><span>INTRODUCING</span>
+            </div>
+            <p class="sk-hero__title">WILD SOUL</p>
+            <p class="sk-hero__notes">ELVARE PARIS · EAU DE PARFUM</p>
+            <a class="sk-btn sk-hero__cta" href="{{ all_products['wild-soul'].url }}">EXPLORE THE NEW LAUNCH</a>
+          </div>
+        </div>
+
+        <!-- Hero Shade Overlays -->
+        <div class="sk-hero__shade"></div>
+        <div class="sk-hero__shade-l"></div>
+      </section>
+    </div>
+  
+
+  <!-- ======================================================================
+       1:1 SARKAR COMBO / FEATURED PRODUCT SECTION: SCARLET SECRET
+       ====================================================================== -->
+  <div id="shopify-section-template--29202738839831__home_combo_XMwWqy" class="shopify-section elvare-combo-section">
+    <section id="ElvareCombo-scarlet-secret" class="sarkar-combo">
+      <!-- Left Visual Column -->
+      <div class="sarkar-combo__image">
+        <picture>
+          <img 
+            src="{{ 'scarlet_secret_hand_campaign.jpg' | asset_url }}" 
+            alt="ELVARE PARIS — Scarlet Secret Eau De Parfum" 
+            width="975" 
+            height="1024" 
+            loading="lazy"
+          >
+        </picture>
+      </div>
+
+      <!-- Right Details Column -->
+      <div class="sarkar-combo__details">
+        <!-- Eyebrow with horizontal line -->
+        <div class="sarkar-combo__top">
+          <span>EAU DE PARFUM</span>
+          <span class="sarkar-combo__eyebrow-line"></span>
+        </div>
+
+        <!-- Product Title -->
+        <h2 class="sarkar-combo__title"><a href="{{ all_products['scarlet-secret'].url }}" style="color:inherit;text-decoration:none;">SCARLET SECRET</a></h2>
+
+        <!-- Product Description -->
+        <p class="sarkar-combo__description">
+          A vibrant and sensual fragrance with a modern, timeless allure.
+        </p>
+
+        <!-- Trust Badges (Authentic Fragrance & Discovery Sample) -->
+        <div class="sarkar-combo__badges">
+          <div class="sarkar-combo__badge">
+            <div class="sarkar-combo__badge-icon">
+              <img src="{{ 'icon_eiffel_transparent_centered.webp' | asset_url }}" alt="Authentic Fragrance" width="36" height="36" loading="lazy">
+            </div>
+            <div class="sarkar-combo__badge-divider"></div>
+            <div class="sarkar-combo__badge-text">
+              <strong>AUTHENTIC FRAGRANCE</strong>
+              <small>Premium French-inspired formulation.</small>
+            </div>
+          </div>
+
+          <div class="sarkar-combo__badges-separator"></div>
+
+          <div class="sarkar-combo__badge">
+            <div class="sarkar-combo__badge-icon">
+              <img src="{{ 'icon_vial_transparent_centered.webp' | asset_url }}" alt="Discovery Sample" width="36" height="36" loading="lazy">
+            </div>
+            <div class="sarkar-combo__badge-divider"></div>
+            <div class="sarkar-combo__badge-text">
+              <strong>DISCOVERY SAMPLE</strong>
+              <small>Includes a discovery sample inside.</small>
+            </div>
+          </div>
+        </div>
+
+        <!-- Add To Cart CTA Button -->
+        <form method="post" action="{{ routes.cart_add_url }}" class="theme-product-form" data-cart-add><input type="hidden" name="id" value="{{ scarlet_secret_product.selected_or_first_available_variant.id }}"><input type="hidden" name="quantity" value="1"><button type="submit" class="sarkar-combo__button" data-combo-add aria-label="Add Scarlet Secret to Cart">
+          <span class="sarkar-combo__button-text">ADD TO CART</span>
+          <span class="sarkar-combo__button-arrow">→</span>
+        </button></form>
+        <p class="sarkar-combo__message" data-combo-message role="status"></p>
+      </div>
+    </section>
+  </div>
+
+  <!-- ======================================================================
+       1:1 SARKAR SECTION 3: FEATURED NEW LAUNCHES (WILD SOUL & SCARLET SECRET)
+       ====================================================================== -->
+  <div id="shopify-section-template--29202738839831__home_new_launch_zqTXrb" class="shopify-section elvare-featured-section">
+    <section id="SarkarFeatured-template--29202738839831__home_new_launch_zqTXrb" class="sarkar-featured">
+      <div class="sarkar-featured__heading">
+        <p><span></span>THE SIGNATURE DUO<span></span></p>
+        <h2>TWO SOULS. ONE TIMELESS ALLURE.</h2>
+        <div class="sarkar-featured__subheading">Discover the art of contrast: Wild Soul &amp; Scarlet Secret</div>
+      </div>
+
+      <div class="sarkar-featured__grid">
+        <!-- Product Card 1: Wild Soul -->
+        <article class="sarkar-featured__card">
+          <a href="{{ all_products['wild-soul'].url }}" class="sarkar-featured__image" aria-label="{{ wild_soul_product.title | escape }}">
+            <picture>
+              <img 
+                src="{{ 'wild_soul_featured.webp' | asset_url }}" 
+                alt="{{ wild_soul_product.title | escape }} - ELVARE PARIS" 
+                width="1024" 
+                height="667" 
+                loading="lazy"
+              >
+            </picture>
+          </a>
+
+          <div class="sarkar-featured__info">
+            <div class="sarkar-featured__title-price">
+              <h3><a href="{{ all_products['wild-soul'].url }}" style="color:inherit;text-decoration:none;">{{ wild_soul_product.title | escape }}</a></h3>
+              <div class="sarkar-featured__prices">
+                <strong>{{ wild_soul_product.selected_or_first_available_variant.price | money }}</strong>
+              </div>
+            </div>
+            <p class="sarkar-featured__meta">EAU DE PARFUM · WARM · SENSUAL</p>
+            <p class="sarkar-featured__description">
+              A rich amber formulation with radiant warm spices and timeless magnetic allure.
+            </p>
+
+            <div class="sarkar-featured__actions">
+              <form method="post" action="{{ routes.cart_add_url }}" class="theme-product-form" data-cart-add><input type="hidden" name="id" value="{{ wild_soul_product.selected_or_first_available_variant.id }}"><input type="hidden" name="quantity" value="1"><button type="submit" class="sarkar-featured__add" data-featured-add>
+                Add to cart
+              </button></form>
+              <a href="{{ all_products['wild-soul'].url }}" class="sarkar-featured__explore">Explore</a>
+            </div>
+            <p class="sarkar-featured__message" data-featured-message role="status"></p>
+          </div>
+        </article>
+
+        <!-- Product Card 2: Scarlet Secret -->
+        <article class="sarkar-featured__card">
+          <a href="{{ all_products['scarlet-secret'].url }}" class="sarkar-featured__image" aria-label="{{ scarlet_secret_product.title | escape }}">
+            <picture>
+              <img 
+                src="{{ 'scarlet_secret_featured.webp' | asset_url }}" 
+                alt="{{ scarlet_secret_product.title | escape }} - ELVARE PARIS" 
+                width="1024" 
+                height="667" 
+                loading="lazy"
+              >
+            </picture>
+          </a>
+
+          <div class="sarkar-featured__info">
+            <div class="sarkar-featured__title-price">
+              <h3><a href="{{ all_products['scarlet-secret'].url }}" style="color:inherit;text-decoration:none;">{{ scarlet_secret_product.title | escape }}</a></h3>
+              <div class="sarkar-featured__prices">
+                <strong>{{ scarlet_secret_product.selected_or_first_available_variant.price | money }}</strong>
+              </div>
+            </div>
+            <p class="sarkar-featured__meta">EAU DE PARFUM · FLORAL · FRUITY</p>
+            <p class="sarkar-featured__description">
+              A vibrant and sensual fragrance with pear, pink pepper, rose, and timeless allure.
+            </p>
+
+            <div class="sarkar-featured__actions">
+              <form method="post" action="{{ routes.cart_add_url }}" class="theme-product-form" data-cart-add><input type="hidden" name="id" value="{{ scarlet_secret_product.selected_or_first_available_variant.id }}"><input type="hidden" name="quantity" value="1"><button type="submit" class="sarkar-featured__add" data-featured-add>
+                Add to cart
+              </button></form>
+              <a href="{{ all_products['scarlet-secret'].url }}" class="sarkar-featured__explore">Explore</a>
+            </div>
+            <p class="sarkar-featured__message" data-featured-message role="status"></p>
+          </div>
+        </article>
+      </div>
+    </section>
+  </div>
+
+  <!-- ======================================================================
+       SECTION 4: FRENCH LUXURY EDITORIAL BANNER (MUSK PRIVÉ)
+       Full size card with exact Section 2 padding & white space
+       ====================================================================== -->
+  <div id="shopify-section-elvare-editorial-banner" class="shopify-section elvare-banner-section">
+    <section class="elvare-banner-card">
+      <!-- Full Size Background Image -->
+      <picture class="elvare-banner__media">
+        <!-- Mobile Viewport: Uploaded Golden Musk Privé Campaign Visual -->
+        <source media="(max-width: 749px)" srcset="{{ 'musk_prive_mobile_banner.jpg' | asset_url }}">
+        <!-- Desktop / Laptop Viewport: Editorial Landscape Visual -->
+        <img 
+          src="{{ 'musk_prive_banner.webp' | asset_url }}" 
+          alt="ELVARE PARIS — Musk Privé. The Soul of Paris. Bottled." 
+          width="1024" 
+          height="539" 
+          loading="lazy"
+          class="elvare-banner__img"
+        >
+      </picture>
+
+      <!-- Gradient Contrast Overlay -->
+      <div class="elvare-banner__shade"></div>
+
+      <!-- Content Overlay -->
+      <div class="elvare-banner__content">
+        <p class="elvare-banner__eyebrow">
+          <span></span>FRENCH LUXURY
+        </p>
+        <h2 class="elvare-banner__title">
+          The Soul of Paris.<br>
+          <span class="elvare-banner__title-accent">Bottled.</span>
+        </h2>
+        <a href="{{ all_products['musk-prive'].url }}" class="elvare-banner__cta" aria-label="Explore Musk Privé">
+          <span>EXPLORE MUSK PRIVÉ</span>
+          <span class="elvare-banner__cta-arrow">→</span>
+        </a>
+      </div>
+    </section>
+  </div>
+
+  <!-- ======================================================================
+       SECTION 5: CURATED COLLECTION / YOU MAY ALSO LIKE
+       4-Perfume Grid using exact 500x500 high-resolution user images (img 2,3,4,5)
+       Styled with Unbounded UI font, badges, pricing, and Add To Cart buttons
+       ====================================================================== -->
+  <div id="shopify-section-elvare-recommendations" class="shopify-section elvare-collection-section">
+    <section id="shopify-section-elvare-collection" class="elvare-collection">
+      <!-- Section Heading in UI Font -->
+      <div class="elvare-collection__header">
+        <p class="elvare-collection__eyebrow"><span></span>HAUTE PARFUMERIE<span></span></p>
+        <h2 class="elvare-collection__title">CURATED FOR YOU</h2>
+      </div>
+
+      <!-- 4-Card Grid matching reference UI -->
+      <div class="elvare-collection__grid">
+  {% if section.settings.featured_collection != blank %}
+    {% for product in section.settings.featured_collection.products limit: 4 %}
+      {% assign card_variant = product.selected_or_first_available_variant %}
+      <article class="elvare-collection__card" id="collection-{{ product.handle }}">
+        <div class="elvare-collection__media">
+          {% if product.metafields.custom.badge != blank %}<span class="elvare-collection__badge">{{ product.metafields.custom.badge.value | escape }}</span>{% endif %}
+          {% if product.featured_image %}<a href="{{ product.url }}"><img src="{{ product.featured_image | image_url: width: 900 }}" alt="{{ product.featured_image.alt | default: product.title | escape }}" width="500" height="500" loading="lazy" class="elvare-collection__img elvare-collection__img--primary"></a>{% endif %}
+          {% if product.images.size > 1 %}<a href="{{ product.url }}"><img src="{{ product.images[1] | image_url: width: 900 }}" alt="{{ product.images[1].alt | default: product.title | escape }}" width="500" height="500" loading="lazy" class="elvare-collection__img elvare-collection__img--hover"></a>{% endif %}
+        </div>
+        <div class="elvare-collection__content">
+          <h3 class="elvare-collection__item-title"><a href="{{ product.url }}">{{ product.title | escape }}</a></h3>
+          <div class="elvare-collection__item-price"><span class="elvare-price-current">{{ card_variant.price | money }}</span>{% if card_variant.compare_at_price > card_variant.price %}<span class="elvare-price-compare">{{ card_variant.compare_at_price | money }}</span>{% endif %}</div>
+          {% if product.available %}<form method="post" action="{{ routes.cart_add_url }}" class="theme-product-form" data-cart-add><input type="hidden" name="id" value="{{ card_variant.id }}"><input type="hidden" name="quantity" value="1"><button type="submit" class="elvare-collection__btn">Add To Cart</button><p class="theme-form-status" role="status" aria-live="polite"></p></form>{% else %}<button type="button" class="elvare-collection__btn" disabled>Sold Out</button>{% endif %}
+        </div>
+      </article>
+    {% endfor %}
+  {% endif %}
+</div>
+</section>
+  </div>
+
+  <!-- ======================================================================
+       SECTION 5B: ELVARE PARIS CINEMATIC FILM (FULL SIZE 16:9 EDITORIAL)
+       High-Definition Full Width Brand Film Showcase (IMG_9712.webm)
+       Autoplay, Continuous Loop, Initially Muted with Interactive Music/Audio Option
+       ====================================================================== -->
+  <div id="shopify-section-elvare-cinematic-film" class="shopify-section elvare-film-section">
+    <section class="elvare-film" aria-label="Elvare Paris Haute Parfumerie Film">
+      <div class="elvare-film__wrapper">
+        <video 
+          id="elvareCinematicVideo" 
+          class="elvare-film__video" 
+          autoplay 
+          loop 
+          muted 
+          playsinline 
+          webkit-playsinline
+          preload="auto"
+        >
+          <source src="{{ 'IMG_9712.mp4' | asset_url }}" type="video/mp4">
+          <source src="{{ 'IMG_9712.webm' | asset_url }}" type="video/webm">
+          Your browser does not support the video tag.
+        </video>
+
+        <!-- Luxury Floating Audio / Sound Toggle Control -->
+        <button 
+          type="button" 
+          id="elvareSoundBtn" 
+          class="elvare-film__sound-toggle" 
+          aria-label="Turn sound on" 
+          title="Turn sound on"
+        >
+          <!-- Muted / Sound Off Icon -->
+          <span class="elvare-film__sound-icon elvare-film__sound-icon--muted" aria-hidden="true">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+              <line x1="23" y1="9" x2="17" y2="15"></line>
+              <line x1="17" y1="9" x2="23" y2="15"></line>
+            </svg>
+          </span>
+          <!-- Active / Sound On Icon with Soundwaves -->
+          <span class="elvare-film__sound-icon elvare-film__sound-icon--active" aria-hidden="true" style="display: none;">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+              <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+              <path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
+            </svg>
+          </span>
+          <span class="elvare-film__sound-label">SOUND OFF</span>
+        </button>
+      </div>
+    </section>
+  </div>
+
+  <!-- ======================================================================
+       SECTION 6: WILD SOUL SIGNATURE (EXACT SECTION 2 WITH REVERSED PLACEMENT)
+       Content on the Left, Image on the Right
+       ====================================================================== -->
+  <div id="shopify-section-elvare-wild-soul-combo" class="shopify-section elvare-combo-section elvare-combo-section--reverse">
+    <section class="sarkar-combo sarkar-combo--reverse">
+      <!-- Left Column: Details Content -->
+      <div class="sarkar-combo__details">
+        <div class="sarkar-combo__top">
+          <span>EAU DE PARFUM</span>
+          <div class="sarkar-combo__eyebrow-line"></div>
+        </div>
+
+        <h2 class="sarkar-combo__title"><a href="{{ all_products['wild-soul'].url }}" style="color:inherit;text-decoration:none;">WILD SOUL</a></h2>
+
+        <p class="sarkar-combo__description">
+          A rich amber formulation with radiant warm spices and timeless magnetic allure.
+        </p>
+
+        <!-- Signature Badges -->
+        <div class="sarkar-combo__badges">
+          <div class="sarkar-combo__badge">
+            <div class="sarkar-combo__badge-icon">
+              <img 
+                src="{{ 'icon_eiffel_transparent_centered.webp' | asset_url }}" 
+                alt="Authentic Fragrance" 
+                width="36" 
+                height="36" 
+                loading="lazy"
+              >
+            </div>
+            <div class="sarkar-combo__badge-divider"></div>
+            <div class="sarkar-combo__badge-text">
+              <strong>AUTHENTIC FRAGRANCE</strong>
+              <small>Premium French-inspired formulation.</small>
+            </div>
+          </div>
+
+          <div class="sarkar-combo__badges-separator"></div>
+
+          <div class="sarkar-combo__badge">
+            <div class="sarkar-combo__badge-icon">
+              <img 
+                src="{{ 'icon_vial_transparent_centered.webp' | asset_url }}" 
+                alt="Discovery Sample" 
+                width="36" 
+                height="36" 
+                loading="lazy"
+              >
+            </div>
+            <div class="sarkar-combo__badge-divider"></div>
+            <div class="sarkar-combo__badge-text">
+              <strong>DISCOVERY SAMPLE</strong>
+              <small>Includes a discovery sample inside.</small>
+            </div>
+          </div>
+        </div>
+
+        <!-- Add to Cart Button -->
+        <form method="post" action="{{ routes.cart_add_url }}" class="theme-product-form" data-cart-add><input type="hidden" name="id" value="{{ wild_soul_product.selected_or_first_available_variant.id }}"><input type="hidden" name="quantity" value="1"><button type="submit" class="sarkar-combo__button" data-combo-add>
+          <span>ADD TO CART</span>
+          <span class="sarkar-combo__button-arrow">→</span>
+        </button></form>
+
+        <!-- Status Message -->
+        <div class="sarkar-combo__message" role="status"></div>
+      </div>
+
+      <!-- Right Column: Product Image -->
+      <div class="sarkar-combo__image">
+        <picture>
+          <img 
+            src="{{ 'wild_soul_car_campaign.jpg' | asset_url }}" 
+            alt="Wild Soul Eau De Parfum - ELVARE PARIS"
+            width="768"
+            height="1024"
+            loading="lazy"
+          >
+        </picture>
+      </div>
+    </section>
+  </div>
+
+  <!-- ======================================================================
+       SECTION 7: JOIN NOW — GET 20% OFF ON YOUR FIRST ORDER
+       Sleek, Wide & Slim VIP Membership / Newsletter Banner Bar
+       ====================================================================== -->
+  <div id="shopify-section-elvare-join-vip" class="shopify-section elvare-combo-section elvare-join-section">
+    <section class="elvare-join-banner">
+      <div class="elvare-join-banner__content">
+        <!-- Left Column: Headline & Offer -->
+        <div class="elvare-join-banner__text">
+          <div class="elvare-join-banner__eyebrow">
+            <span>ELVARE PRIVÉ</span>
+            <span class="elvare-join-banner__eyebrow-line"></span>
+          </div>
+          <h2 class="elvare-join-banner__title">GET 20% OFF ON YOUR FIRST ORDER</h2>
+          <p class="elvare-join-banner__description">
+            Join the inner circle for private vault launches, Haute Parfumerie secrets & VIP privileges.
+          </p>
+        </div>
+
+        <!-- Right Column: Email Subscription Form -->
+        <div class="elvare-join-banner__form-wrap">
+          {% form 'customer', class: 'elvare-join-banner__form', id: 'elvare-vip-form' %}
+<input type="hidden" name="contact[tags]" value="newsletter">
+            <div class="elvare-join-banner__input-group">
+              <input 
+                type="email" 
+                class="elvare-join-banner__input" 
+                id="elvare-vip-email" name="contact[email]" 
+                placeholder="ENTER YOUR EMAIL" 
+                required 
+                autocomplete="email"
+                aria-label="Email address for 20% discount"
+              >
+              <button type="submit" class="elvare-join-banner__button" id="elvare-vip-btn">
+                <span>JOIN NOW</span>
+                <span class="elvare-join-banner__button-arrow">→</span>
+              </button>
+            </div>
+            {% if form.posted_successfully? %}<div class="elvare-join-banner__message is-success" role="status">Welcome to Elvare Privé.</div>{% endif %}{% if form.errors %}<div class="elvare-join-banner__message is-error" role="alert">{{ form.errors | default_errors }}</div>{% endif %}
+          {% endform %}
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- ======================================================================
+       SECTION 8: FREQUENTLY ASKED QUESTIONS (FAQ)
+       White Background, Black Text
+       Campaign Image on Left, Interactive Luxury Accordions on Right
+       ====================================================================== -->
+  <div id="shopify-section-elvare-faq" class="shopify-section elvare-faq-section">
+    <section class="elvare-faq-card">
+      <!-- Left Column: Campaign Image -->
+      <div class="elvare-faq__image">
+        <picture>
+          <img 
+            src="{{ 'scarlet_secret_faq_campaign.jpg' | asset_url }}" 
+            alt="ELVARE PARIS — Scarlet Secret Haute Parfumerie Campaign"
+            width="768"
+            height="1024"
+            loading="lazy"
+          >
+        </picture>
+      </div>
+
+      <!-- Right Column: FAQ Accordion Details -->
+      <div class="elvare-faq__details">
+        <div class="elvare-faq__top">
+          <span>FREQUENTLY ASKED QUESTIONS</span>
+          <div class="elvare-faq__eyebrow-line"></div>
+        </div>
+
+        <h2 class="elvare-faq__title">THE ESSENTIALS</h2>
+
+        <p class="elvare-faq__intro">
+          Everything you need to know about our French-crafted formulations, longevity, discovery samples, and care.
+        </p>
+
+        <!-- FAQ Accordion List -->
+        <div class="elvare-faq__accordion" role="region" aria-label="Frequently Asked Questions">
+          <!-- FAQ 1 -->
+          <details class="elvare-faq__item" open>
+            <summary class="elvare-faq__question">
+              <span>How long does each fragrance last?</span>
+              <span class="elvare-faq__icon" aria-hidden="true">+</span>
+            </summary>
+            <div class="elvare-faq__answer">
+              <p>
+                Each Elvare Paris fragrance is crafted at an Eau de Parfum concentration (20%–25% pure aromatic essences sourced from Grasse, France), providing 8 to 12+ hours of lingering sillage and magnetic presence on skin and fabric.
+              </p>
+            </div>
+          </details>
+
+          <!-- FAQ 2 -->
+          <details class="elvare-faq__item">
+            <summary class="elvare-faq__question">
+              <span>Are the oils and ingredients authentic French imports?</span>
+              <span class="elvare-faq__icon" aria-hidden="true">+</span>
+            </summary>
+            <div class="elvare-faq__answer">
+              <p>
+                Yes. All core fragrance concentrates, botanical extracts, and essential oils are compounded adhering to classical French Haute Parfumerie standards in Grasse, France, guaranteeing pristine clarity, complexity, and refinement.
+              </p>
+            </div>
+          </details>
+
+          <!-- FAQ 3 -->
+          <details class="elvare-faq__item">
+            <summary class="elvare-faq__question">
+              <span>How does the Discovery Sample guarantee work?</span>
+              <span class="elvare-faq__icon" aria-hidden="true">+</span>
+            </summary>
+            <div class="elvare-faq__answer">
+              <p>
+                Every full-size flacon comes paired with a complimentary discovery vial inside. You can test the sample first; if you decide it is not your signature scent, return the full bottle unopened in its cellophane seal for a 100% full refund.
+              </p>
+            </div>
+          </details>
+
+          <!-- FAQ 4 -->
+          <details class="elvare-faq__item">
+            <summary class="elvare-faq__question">
+              <span>Can Elvare Paris fragrances be layered?</span>
+              <span class="elvare-faq__icon" aria-hidden="true">+</span>
+            </summary>
+            <div class="elvare-faq__answer">
+              <p>
+                Yes, our perfumers intentionally designed our olfactory wardrobe with complementary base architectures. Pairing the warm spice of Wild Soul with the velvet musk of Musk Privé or the rose heart of Scarlet Secret creates a personalized signature.
+              </p>
+            </div>
+          </details>
+
+          <!-- FAQ 5 -->
+          <details class="elvare-faq__item">
+            <summary class="elvare-faq__question">
+              <span>What are your delivery and shipping timelines?</span>
+              <span class="elvare-faq__icon" aria-hidden="true">+</span>
+            </summary>
+            <div class="elvare-faq__answer">
+              <p>
+                We provide complimentary insured express delivery across India. All orders are packed in signature luxury gift packaging within 24 hours, with typical doorstep arrival within 2 to 4 business days.
+              </p>
+            </div>
+          </details>
+        </div>
+
+        <!-- Concierge Footer Contact -->
+        <div class="elvare-faq__concierge">
+          <span>Still have questions?</span>
+          <a href="{{ pages['contact'].url }}" class="elvare-faq__concierge-link">Speak with our Concierge →</a>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- ======================================================================
+       SECTION 9: HAUTE PARFUMERIE 16:9 EDITORIAL SHOWCASE (SCARLET SECRET)
+       White Background, 16:9 Aspect Ratio
+       Model emerging straight out of the footer's deep black top
+       ====================================================================== -->
+  <section id="about" class="shopify-section elvare-emerge-section">
+    <div class="elvare-emerge-container">
+      <picture class="elvare-emerge__picture">
+        <!-- Mobile (<= 739px): Shoulders touch left & right edges with zero whitespace -->
+        <source 
+          media="(max-width: 739px)" 
+          type="image/webp" 
+          srcset="{{ 'footer_model_emerge_mobile@2x.webp' | asset_url }} 2x, {{ 'footer_model_emerge_mobile.webp' | asset_url }} 1x"
+        >
+        <source 
+          media="(max-width: 739px)" 
+          type="image/png" 
+          srcset="{{ 'footer_model_emerge_mobile@2x.png' | asset_url }} 2x, {{ 'footer_model_emerge_mobile.png' | asset_url }} 1x"
+        >
+        <!-- Tablet & Desktop: Full 16:9 Editorial Showcase -->
+        <source 
+          type="image/webp" 
+          srcset="{{ 'footer_model_emerge@4x.webp' | asset_url }} 4096w, {{ 'footer_model_emerge@2x.webp' | asset_url }} 2048w, {{ 'footer_model_emerge_lossless.webp' | asset_url }} 1024w" 
+          sizes="(max-width: 768px) 100vw, (max-width: 1440px) 100vw, 1440px"
+        >
+        <img 
+          src="{{ 'footer_model_emerge@2x.png' | asset_url }}" 
+          srcset="{{ 'footer_model_emerge@2x.png' | asset_url }} 2048w, {{ 'footer_model_emerge_lossless.png' | asset_url }} 1024w"
+          sizes="(max-width: 768px) 100vw, (max-width: 1440px) 100vw, 1440px"
+          alt="ELVARE PARIS — Scarlet Secret Haute Parfumerie" 
+          class="elvare-emerge__img"
+          width="2048" 
+          height="1152"
+          decoding="async"
+        >
+      </picture>
+    </div>
+  </section>
+
+  <!-- ======================================================================
+       SECTION 10: ELVARE PARIS OFFICIAL FOOTER
+       Rare French Perfumery, Handcrafted with Parisian Poise
+       ====================================================================== -->
+  
+{% schema %}
+{"name":"Home page","settings":[{"type":"collection","id":"featured_collection","label":"Featured collection"}],"presets":[{"name":"Home page"}]}
+{% endschema %}
