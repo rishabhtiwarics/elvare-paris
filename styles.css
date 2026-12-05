@@ -1749,10 +1749,22 @@ sticky-header.scrolled-past-header {
   height: 100%;
   object-fit: cover;
   object-position: center center;
-  transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+  transition: opacity 0.4s ease, transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
-.elvare-collection__card:hover .elvare-collection__img {
+.elvare-collection__img--hover {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.elvare-collection__card:hover .elvare-collection__img--primary {
+  opacity: 0;
+}
+
+.elvare-collection__card:hover .elvare-collection__img--hover {
+  opacity: 1;
   transform: scale(1.04);
 }
 

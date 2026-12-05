@@ -189,13 +189,12 @@ if (!customElements.get('sticky-header')) {
       variant: '100ml · Eau De Parfum',
       price: 2499,
       comparePrice: 2999,
-      image: 'images/scarlet_secret_model.webp',
-      hoverImage: 'images/scarlet_secret_pedestal.webp',
+      image: 'images/scarlet_secret_main.png',
+      hoverImage: 'images/scarlet_secret_hover.png',
       gallery: [
-        'images/scarlet_secret_model.webp',
-        'images/scarlet_secret_pedestal.webp',
-        'images/scarlet_secret_featured.webp',
-        'images/scarlet_secret_hand_campaign.jpg'
+        'images/scarlet_secret_main.png',
+        'images/scarlet_secret_hover.png',
+        'images/scarlet_secret_notes.png'
       ],
       showcaseBg: {
         desktop: 'images/scarlet_secret_showcase_large.png',
@@ -237,13 +236,12 @@ if (!customElements.get('sticky-header')) {
       variant: '50ml · Extrait De Parfum',
       price: 1999,
       comparePrice: 2499,
-      image: 'images/wild_soul_model.webp',
-      hoverImage: 'images/wild_soul_pedestal.webp',
+      image: 'images/wild_soul_main.png',
+      hoverImage: 'images/wild_soul_hover.png',
       gallery: [
-        'images/wild_soul_model.webp',
-        'images/wild_soul_pedestal.webp',
-        'images/wild_soul_featured.webp',
-        'images/wild_soul_car_campaign.jpg'
+        'images/wild_soul_main.png',
+        'images/wild_soul_hover.png',
+        'images/wild_soul_notes.png'
       ],
       showcaseBg: {
         desktop: 'images/wild_soul_showcase_large.png',
@@ -285,13 +283,12 @@ if (!customElements.get('sticky-header')) {
       variant: '100ml · Eau De Parfum',
       price: 2299,
       comparePrice: 2899,
-      image: 'images/noble_vice_model.webp',
-      hoverImage: 'images/noble_vice_pedestal.webp',
+      image: 'images/noble_vice_main.png',
+      hoverImage: 'images/noble_vice_hover.png',
       gallery: [
-        'images/noble_vice_model.webp',
-        'images/noble_vice_pedestal.webp',
-        'images/wild_soul_car_campaign.jpg',
-        'images/scarlet_secret_faq_campaign.jpg'
+        'images/noble_vice_main.png',
+        'images/noble_vice_hover.png',
+        'images/noble_vice_notes.png'
       ],
       showcaseBg: {
         desktop: 'images/noble_vice_showcase_large.png',
@@ -333,13 +330,12 @@ if (!customElements.get('sticky-header')) {
       variant: '50ml · Extrait De Parfum',
       price: 2799,
       comparePrice: 3299,
-      image: 'images/musk_prive_model.webp',
-      hoverImage: 'images/musk_prive_pedestal.webp',
+      image: 'images/musk_prive_main.png',
+      hoverImage: 'images/musk_prive_hover.png',
       gallery: [
-        'images/musk_prive_model.webp',
-        'images/musk_prive_pedestal.webp',
-        'images/musk_prive_banner.webp',
-        'images/musk_prive_mobile_banner.jpg'
+        'images/musk_prive_main.png',
+        'images/musk_prive_hover.png',
+        'images/musk_prive_notes.png'
       ],
       showcaseBg: {
         desktop: 'images/musk_prive_showcase_large.png',
@@ -381,13 +377,12 @@ if (!customElements.get('sticky-header')) {
       variant: 'Discovery Set · 4×12ml',
       price: 999,
       comparePrice: 1499,
-      image: 'images/discovery_set_box.webp',
-      hoverImage: 'images/discovery_set_bottles.webp',
+      image: 'images/parisian_coffret_main.png',
+      hoverImage: 'images/parisian_coffret_hover.png',
       gallery: [
-        'images/discovery_set_box.webp',
-        'images/discovery_set_bottles.webp',
-        'images/scarlet_secret_faq_campaign.jpg',
-        'images/musk_prive_banner.webp'
+        'images/parisian_coffret_main.png',
+        'images/parisian_coffret_hover.png',
+        'images/parisian_coffret_notes.png'
       ],
       showcaseBg: {
         desktop: 'images/parisian_coffret_showcase_large.png',
@@ -461,7 +456,7 @@ if (!customElements.get('sticky-header')) {
           variant: '100ml · Eau De Parfum',
           price: 2499,
           qty: 1,
-          image: 'images/scarlet_secret_model.webp'
+          image: 'images/scarlet_secret_main.png'
         }
       ];
     }
@@ -475,7 +470,7 @@ if (!customElements.get('sticky-header')) {
         variant: '100ml · Eau De Parfum',
         price: 2499,
         qty: 1,
-        image: 'images/scarlet_secret_model.webp'
+        image: 'images/scarlet_secret_main.png'
       }
     ];
   }
@@ -486,15 +481,15 @@ if (!customElements.get('sticky-header')) {
       it.cartKey = it.id + '__' + (it.variant || 'default');
     }
     if (it.id === 'scarlet-secret') {
-      it.image = 'images/scarlet_secret_model.webp';
+      it.image = 'images/scarlet_secret_main.png';
     } else if (it.id === 'wild-soul') {
-      it.image = 'images/wild_soul_model.webp';
+      it.image = 'images/wild_soul_main.png';
     } else if (it.id === 'noble-vice') {
-      it.image = 'images/noble_vice_model.webp';
+      it.image = 'images/noble_vice_main.png';
     } else if (it.id === 'musk-prive') {
-      it.image = 'images/musk_prive_model.webp';
+      it.image = 'images/musk_prive_main.png';
     } else if (it.id === 'discovery-set') {
-      it.image = 'images/discovery_set_box.webp';
+      it.image = 'images/parisian_coffret_main.png';
     }
   });
 
